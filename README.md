@@ -12,9 +12,11 @@
 
 | 폴더 | 담는 것 | 먼저 볼 것 |
 | --- | --- | --- |
-| `docs/text` | 글로 쓴 계획. 여기서 시작합니다 | [plan.md](docs/text/plan.md) |
-| `docs/html` | 계획을 구체화한 설계 문서 | `index.html` |
-| `docs/design` | 눌러 보는 화면 모형 | `list.html` |
+| `docs/text` | 글로 쓴 계획. 여기서 시작합니다 | [plan.md](docs/text/plan.md), 전체 차례는 [README.md](docs/text/README.md) |
+| `docs/html` | 계획을 구체화한 설계 문서 열 쪽 | `index.html` |
+| `docs/design` | 눌러 보는 화면 모형. 비었을 때, 틀렸을 때의 모습까지 | `index.html` |
+
+처음부터 이만큼 쓰지 않았습니다. `plan.md` 하나로 시작해서, 답하지 못한 물음이 생길 때마다 늘렸습니다.
 
 HTML 문서는 저장소를 내려받아 `docs/html/index.html`을 브라우저로 엽니다. codespace에서는 터미널에서 다음을 실행하고,
 나온 주소 뒤에 `/html/`을 붙입니다.
