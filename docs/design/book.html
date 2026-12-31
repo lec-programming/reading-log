@@ -46,7 +46,13 @@
       put('finished', book.finished ? day(book.finished) : '읽는 중');
       put('stars', book.stars ? stars(book.stars) : '');
       put('note', book.note);
-      if (book.stars) at('stars').className = 'stars';
+      if (book.stars) {
+        at('stars').className = 'stars';
+        const rating = make('span', stars(book.stars));
+        rating.setAttribute('role', 'img');
+        rating.setAttribute('aria-label', `별점 5점 가운데 ${book.stars}점`);
+        at('stars').replaceChildren(rating);
+      }
       put('question', `“${book.title}”의 기록을 지울까요? 되돌릴 수 없습니다.`);
       at('finish').hidden = Boolean(book.finished);
       at('finish').href = `edit.html?id=${book.id}&today`;
