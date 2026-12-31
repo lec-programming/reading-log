@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>목록 · 독서 기록 화면 모형</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>독서 기록</h1>
+    <a class="button main" href="edit.html">책 넣기</a>
+  </header>
+  <p class="count">올해 <b id="count"></b>권 읽었습니다</p>
+  <div id="books"></div>
+  <p class="mock" id="mock"></p>
+
+  <script src="sample.js"></script>
+  <script>
+    const isEmpty = query.has('empty');
+    const books = isEmpty ? [] : BOOKS.filter((book) => book.id !== Number(query.get('deleted')));
+    const reading = books.filter((book) => !book.finished);
+    // 다 읽은 날이 가까운 것부터. 같은 날이면 나중에 넣은 것이 위로 온다.
+    const done = books.filter((book) => book.finished).sort((a, b) => b.finished.localeCompare(a.finished) || b.id - a.id);
+
+    const row = (book) => {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      const [title, right, author, when] = ['b', 'span', 'small', 'small'].map((tag) => document.createElement(tag));
+      link.href = `book.html?id=${book.id}`;
+      title.textContent = book.title;
+      right.className = 'stars';
+      right.textContent = book.stars ? stars(book.stars) : '';
+      author.textContent = book.author;
+      when.textContent = book.finished ? day(book.finished) : '';
+      link.append(title, right, author, when);
+      item.append(link);
+      return item;
+    };
+    const section = (name, list) => {
+      if (!list.length) return [];
+      const heading = document.createElement('h2');
+      const rows = document.createElement('ul');
+      heading.textContent = name;
+      rows.append(...list.map(row));
+      return [heading, rows];
+    };
+
+    document.getElementById('count').textContent = done.filter((book) => book.finished.startsWith(TODAY.slice(0, 4))).length;
+    document.getElementById('books').append(...section('읽는 중', reading), ...section('다 읽은 책', done));
+    if (!books.length) {
+      const empty = document.createElement('p');
+      empty.className = 'quiet';
+      empty.textContent = '아직 적은 책이 없습니다. 지금 읽는 책부터 넣어 보세요.';
+      document.getElementById('books').append(empty);
+    }
+
+    const other = document.createElement('a');
+    other.href = isEmpty ? 'list.html' : 'list.html?empty';
+    other.textContent = isEmpty ? '책이 있을 때 보기' : '책이 없을 때 보기';
+    document.getElementById('mock').append(query.has('saved') ? '모형이라 실제로 저장하지는 않았습니다. ' : '화면 모형입니다. ', other);
+  </script>
+</body>
+</html>

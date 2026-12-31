@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>책 쓰기 · 독서 기록 화면 모형</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1 id="heading">책 넣기</h1><a id="back" href="list.html">그만두기</a></header>
+  <form id="form" novalidate>
+    <label>제목 <input id="title" autocomplete="off" aria-describedby="titleError"></label>
+    <p class="error" id="titleError" role="alert"></p>
+    <label>지은이 <input id="author" autocomplete="off"></label>
+    <label>다 읽은 날 <span class="hint">읽는 중이면 비워 둡니다</span> <input id="finished" type="date" aria-describedby="dateError"></label>
+    <p class="error" id="dateError" role="alert"></p>
+    <fieldset>
+      <legend>별점</legend>
+      <div class="picks" id="picks"></div>
+    </fieldset>
+    <label>한 줄 느낌 <input id="note" autocomplete="off"></label>
+    <p class="actions" style="margin: 1.2rem 0 0"><button class="main">저장</button></p>
+  </form>
+  <p class="mock">화면 모형입니다. 제목을 비우거나 5월 17일보다 뒤를 고르고 저장해 보세요.</p>
+
+  <script src="sample.js"></script>
+  <script>
+    const at = (id) => document.getElementById(id);
+    at('picks').append(...[1, 2, 3, 4, 5].map((n) => {
+      const label = document.createElement('label');
+      const pick = document.createElement('input');
+      pick.type = 'radio';
+      pick.name = 'stars';
+      pick.value = n;
+      pick.checked = picked?.stars === n;
+      label.append(pick, String(n));
+      return label;
+    }));
+    if (picked) {
+      at('heading').textContent = '책 고치기';
+      at('back').href = `book.html?id=${picked.id}`;
+      for (const name of ['title', 'author', 'finished', 'note']) at(name).value = picked[name];
+    }
+    at('form').onsubmit = (event) => {
+      event.preventDefault();
+      const noTitle = !at('title').value.trim();
+      const isFuture = at('finished').value > TODAY;
+      at('titleError').textContent = noTitle ? '제목을 적어 주세요' : '';
+      at('dateError').textContent = isFuture ? '아직 오지 않은 날입니다' : '';
+      if (noTitle) at('title').focus();
+      else if (isFuture) at('finished').focus();
+      else location.href = 'list.html?saved';
+    };
+  </script>
+</body>
+</html>
