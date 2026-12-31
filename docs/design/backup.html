@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내보내기와 가져오기 · 독서 기록 화면 모형</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a href="list.html?extra">목록으로</a></header>
+  <h1>내보내기와 가져오기</h1>
+  <p>지금 <b>5권</b>이 있습니다</p>
+  <h2>내보내기</h2>
+  <p>오늘 날짜가 붙은 파일을 받습니다. 브라우저의 기록을 지워도 이 파일로 되돌릴 수 있습니다.</p>
+  <button class="main" id="export">내보내기</button>
+  <p class="quiet" id="exported" role="status" hidden>reading-log-2027-05-17.json</p>
+  <h2>가져오기</h2>
+  <p>지금 있는 기록이 파일에 있는 기록으로 통째로 바뀝니다.</p>
+  <button id="import">가져오기</button>
+  <p class="error" id="error" role="alert"></p>
+  <div class="ask" id="ask" role="alertdialog" aria-labelledby="question" hidden>
+    <p id="question">지금 있는 5권이 파일에 있는 8권으로 바뀝니다. 바꿀까요?</p>
+    <div class="actions">
+      <a class="button danger" href="list.html?imported">바꾸기</a>
+      <button id="no">그만두기</button>
+    </div>
+  </div>
+
+  <script src="sample.js"></script>
+  <script>
+    const at = (id) => document.getElementById(id);
+    at('export').onclick = () => { at('exported').hidden = false; };
+    at('import').onclick = () => {
+      at('error').textContent = '';
+      at('ask').hidden = false;
+      at('no').focus();
+    };
+    at('no').onclick = () => {
+      at('ask').hidden = true;
+      at('import').focus();
+    };
+    if (query.has('ask')) at('ask').hidden = false;
+    if (query.has('wrong')) at('error').textContent = '독서 기록에서 내보낸 파일이 아닙니다. 바꾼 것은 없습니다.';
+
+    views([['backup.html', '보통'], ['backup.html?ask', '바꿀지 물을 때'], ['backup.html?wrong', '다른 파일을 골랐을 때']],
+      '화면 모형이라 파일을 만들거나 읽지 않습니다.');
+  </script>
+</body>
+</html>

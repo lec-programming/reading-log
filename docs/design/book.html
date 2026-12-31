@@ -7,43 +7,66 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header><a href="list.html">목록으로</a></header>
-  <h1 id="title"></h1>
-  <dl>
-    <dt>지은이</dt><dd id="author"></dd>
-    <dt>다 읽은 날</dt><dd id="finished"></dd>
-    <dt>별점</dt><dd id="stars"></dd>
-    <dt>한 줄 느낌</dt><dd id="note"></dd>
-  </dl>
-  <div class="actions">
-    <a class="button" id="edit">고치기</a>
-    <button class="danger" id="remove">지우기</button>
-  </div>
-  <div class="ask" id="ask" role="alertdialog" aria-labelledby="question" hidden>
-    <p id="question"></p>
+  <header><a id="back" href="list.html">목록으로</a></header>
+  <p id="missing" hidden>그런 책이 없습니다. 지웠을 수 있습니다.</p>
+  <main id="page">
+    <h1 id="title"></h1>
+    <dl>
+      <dt>지은이</dt><dd id="author"></dd>
+      <dt>다 읽은 날</dt><dd id="finished"></dd>
+      <dt>별점</dt><dd id="stars"></dd>
+      <dt>한 줄 느낌</dt><dd id="note"></dd>
+    </dl>
     <div class="actions">
-      <a class="button danger" id="yes">지우기</a>
-      <button id="no">그만두기</button>
+      <a class="button main" id="finish" hidden>다 읽었습니다</a>
+      <a class="button" id="edit">고치기</a>
+      <button class="danger" id="remove">지우기</button>
     </div>
-  </div>
-  <p class="mock">화면 모형입니다. 고치거나 지워도 저장하지 않습니다.</p>
+    <div class="ask" id="ask" role="alertdialog" aria-labelledby="question" hidden>
+      <p id="question"></p>
+      <div class="actions">
+        <a class="button danger" id="yes">지우기</a>
+        <button id="no">그만두기</button>
+      </div>
+    </div>
+  </main>
 
   <script src="sample.js"></script>
   <script>
-    const book = picked ?? BOOKS.at(-1);
-    const put = (id, text) => { document.getElementById(id).textContent = text || '적지 않음'; };
-    put('title', book.title);
-    put('author', book.author);
-    put('finished', book.finished ? day(book.finished) : '읽는 중');
-    put('stars', book.stars ? stars(book.stars) : '');
-    put('note', book.note);
-    if (book.stars) document.getElementById('stars').className = 'stars';
-    put('question', `“${book.title}”의 기록을 지울까요? 되돌릴 수 없습니다.`);
-    document.getElementById('edit').href = `edit.html?id=${book.id}`;
-    document.getElementById('yes').href = `list.html?deleted=${book.id}`;
-    const ask = document.getElementById('ask');
-    document.getElementById('remove').onclick = () => { ask.hidden = false; document.getElementById('no').focus(); };
-    document.getElementById('no').onclick = () => { ask.hidden = true; document.getElementById('remove').focus(); };
+    const at = (id) => document.getElementById(id);
+    const book = query.has('id') ? picked : BOOKS.at(-1);
+    if (query.has('done')) at('back').href = 'list.html?done';
+    if (book) {
+      const put = (id, text) => {
+        at(id).textContent = text || '적지 않음';
+        at(id).classList.toggle('quiet', !text);
+      };
+      put('title', book.title);
+      put('author', book.author);
+      put('finished', book.finished ? day(book.finished) : '읽는 중');
+      put('stars', book.stars ? stars(book.stars) : '');
+      put('note', book.note);
+      if (book.stars) at('stars').className = 'stars';
+      put('question', `“${book.title}”의 기록을 지울까요? 되돌릴 수 없습니다.`);
+      at('finish').hidden = Boolean(book.finished);
+      at('finish').href = `edit.html?id=${book.id}&today`;
+      at('edit').href = `edit.html?id=${book.id}`;
+      at('yes').href = `list.html?deleted=${book.id}`;
+      const ask = (isOpen) => {
+        at('ask').hidden = !isOpen;
+        at(isOpen ? 'no' : 'remove').focus();
+      };
+      at('remove').onclick = () => ask(true);
+      at('no').onclick = () => ask(false);
+      if (query.has('ask')) at('ask').hidden = false;
+    }
+    at('page').hidden = !book;
+    at('missing').hidden = Boolean(book);
+
+    views([
+      ['book.html?id=5', '보통'], ['book.html?id=4', '읽는 중'], ['book.html?id=90', '제목만'], ['book.html?id=91', '긴 글'],
+      ['book.html?id=5&ask', '지울지 물을 때'], ['book.html?id=6', '없는 책'],
+    ], query.has('saved') || query.has('done') ? '모형이라 실제로 저장하지는 않았습니다.' : undefined);
   </script>
 </body>
 </html>
