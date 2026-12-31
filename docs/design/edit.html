@@ -15,6 +15,7 @@
       <button type="button" id="stay">계속 쓰기</button>
     </div>
   </div>
+  <p id="missing" hidden>그런 책이 없습니다. 지웠을 수 있습니다.</p>
   <form id="form" novalidate>
     <label>제목 <input id="title" autocomplete="off" aria-describedby="titleError"></label>
     <p class="error" id="titleError" role="alert"></p>
@@ -61,10 +62,10 @@
       at('heading').textContent = '책 고치기';
       at('back').href = `book.html?id=${picked.id}`;
     }
+    if (query.has('today')) at('finished').value = TODAY;
     // 여기까지가 처음 모습이다. 이것과 달라졌으면 나갈 때 묻는다.
     const before = JSON.stringify(read());
     const example = { title: '노인과 바다', author: '헤밍웨이', finished: '', stars: 0, note: '' };
-    if (query.has('today')) at('finished').value = TODAY;
     if (query.has('leave')) fill(example);
     const typed = BOOKS.find((book) => book.id === Number(query.get('fill')));
     if (typed) fill(typed);
@@ -74,7 +75,7 @@
     at('note').oninput = showLength;
 
     const check = () => {
-      const errors = checkBook(read());
+      const errors = checkBook(read(), at('finished'));
       for (const name of ['title', 'finished']) {
         at(`${name}Error`).textContent = errors[name] ?? '';
         at(name).setAttribute('aria-invalid', name in errors);
@@ -94,7 +95,7 @@
 
     const ask = (isOpen) => {
       at('ask').hidden = !isOpen;
-      at(isOpen ? 'stay' : 'title').focus();
+      at(isOpen ? 'stay' : 'back').focus();
     };
     at('leave').href = at('back').href;
     at('back').onclick = (event) => {
@@ -105,9 +106,17 @@
     at('stay').onclick = () => ask(false);
     if (query.has('leave')) at('ask').hidden = false;
 
+    // 없는 번호로 열면 한 권 보기와 같은 말을 한다.
+    if (query.has('id') && !picked) {
+      at('form').hidden = true;
+      at('missing').hidden = false;
+      at('heading').hidden = true;
+      at('back').textContent = '목록으로';
+    }
+
     views([
       ['edit.html', '넣을 때'], ['edit.html?id=5', '고칠 때'], ['edit.html?id=4&today', '다 읽었을 때'], ['edit.html?wrong', '잘못 적었을 때'],
-      ['edit.html?fail', '저장하지 못했을 때'], ['edit.html?leave', '적다가 나갈 때'],
+      ['edit.html?fail', '저장하지 못했을 때'], ['edit.html?leave', '적다가 나갈 때'], ['edit.html?id=6', '없는 책'],
     ], '화면 모형입니다. 제목을 비우거나 5월 17일보다 뒤를 고르고 저장해 보세요.');
   </script>
 </body>

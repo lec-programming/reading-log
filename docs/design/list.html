@@ -50,7 +50,7 @@
     const draw = () => {
       const word = at('word').value.trim();
       const shown = books.filter((book) => `${book.title}\n${book.author}`.toLowerCase().includes(word.toLowerCase()));
-      const nothing = books.length ? `“${word}”가 들어간 책이 없습니다` : '아직 적은 책이 없습니다. 지금 읽는 책부터 넣어 보세요.';
+      const nothing = books.length ? `“${word}”에 맞는 책이 없습니다` : '아직 적은 책이 없습니다. 지금 읽는 책부터 넣어 보세요.';
       at('books').replaceChildren(...section('읽는 중', sortReading(shown)), ...section('다 읽은 책', sortDone(shown)),
         ...(shown.length ? [] : [make('p', nothing, 'quiet')]));
     };

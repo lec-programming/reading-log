@@ -1,4 +1,4 @@
-// 코드의 뼈대. “자료 구조”와 “코드 구조”에서 보여 주고 실제로 돌려 본다.
+// 코드의 뼈대. “자료 구조”와 “코드 구조”에서 보여 주고 실제로 돌려 본다. today는 프로그램에서 books.js에 둔다.
 const KEY = 'reading-log';
 const VERSION = 1;
 
@@ -21,6 +21,7 @@ function addBook(log, book) {
 }
 
 function changeBook(log, id, changes) {
+  if (!log.books.some((book) => book.id === id)) throw new Error('없는 책');
   const books = log.books.map((book) => (book.id === id ? { ...book, ...changes } : book));
   return { ...log, books };
 }
@@ -29,8 +30,12 @@ function removeBook(log, id) {
   return { ...log, books: log.books.filter((book) => book.id !== id) };
 }
 
+function loadLog() {
+  return parseLog(localStorage.getItem(KEY));
+}
+
 function saveLog(change) {
-  const log = change(parseLog(localStorage.getItem(KEY))); // 바로 전에 다시 읽는다
+  const log = change(loadLog()); // 바로 전에 다시 읽는다
   localStorage.setItem(KEY, JSON.stringify(log)); // 자리가 없으면 오류가 난다
   return log;
 }

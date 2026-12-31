@@ -21,7 +21,7 @@ books.js     늘어놓고 세고 살핀다. 저장을 모른다
 list.js      목록을 그린다
 book.js      한 권을 그리고 지운다
 edit.js      칸을 채우고, 살피고, 저장을 부탁한다</pre>
-  <p>HTML은 <code>store.js</code>, <code>books.js</code>, 자기 파일의 차례로 부른다. 뒤의 것이 앞의 것을 쓴다.</p>
+  <p>HTML은 <code>store.js</code>, <code>books.js</code>, 자기 파일의 차례로 부른다. 화면의 파일이 앞의 둘을 쓰고, 앞의 둘은 서로를 모른다.</p>
 
   <h2>책을 넣으면 생기는 일</h2>
   <div class="lane">
@@ -35,13 +35,14 @@ edit.js      칸을 채우고, 살피고, 저장을 부탁한다</pre>
   <h2>함수</h2>
   <div class="table"><table>
     <tr><th>파일</th><th>함수</th><th>받는 것</th><th>돌려주는 것</th></tr>
-    <tr><td rowspan="5"><code>store.js</code></td><td><code>parseLog</code></td><td>저장한 글자</td><td>기록. 읽을 수 없으면 오류를 낸다</td></tr>
+    <tr><td rowspan="6"><code>store.js</code></td><td><code>loadLog</code></td><td>없음</td><td>저장해 둔 기록. 화면을 그릴 때마다 부른다</td></tr>
+    <tr><td><code>parseLog</code></td><td>저장한 글자</td><td>기록. 읽을 수 없으면 오류를 낸다</td></tr>
     <tr><td><code>addBook</code></td><td>기록, 책</td><td>번호를 매겨 더한 새 기록</td></tr>
-    <tr><td><code>changeBook</code></td><td>기록, 번호, 바꿀 것</td><td>그 책만 바뀐 새 기록</td></tr>
+    <tr><td><code>changeBook</code></td><td>기록, 번호, 바꿀 것</td><td>그 책만 바뀐 새 기록. 없는 번호면 오류를 낸다</td></tr>
     <tr><td><code>removeBook</code></td><td>기록, 번호</td><td>그 책이 빠진 새 기록</td></tr>
     <tr><td><code>saveLog</code></td><td>기록을 바꾸는 함수</td><td>저장한 기록. 저장하지 못하면 오류를 낸다</td></tr>
     <tr><td rowspan="5"><code>books.js</code></td><td><code>today</code></td><td>없음</td><td><code>2027-05-17</code> 모양의 오늘</td></tr>
-    <tr><td><code>checkBook</code></td><td>책</td><td>틀린 칸과 까닭. 없으면 비어 있다</td></tr>
+    <tr><td><code>checkBook</code></td><td>책, 날짜 칸</td><td>틀린 칸과 까닭. 없으면 비어 있다</td></tr>
     <tr><td><code>sortDone</code></td><td>책의 목록</td><td>다 읽은 책만, 최근 것부터</td></tr>
     <tr><td><code>sortReading</code></td><td>책의 목록</td><td>읽는 중인 책만, 나중에 넣은 것부터</td></tr>
     <tr><td><code>countInYear</code></td><td>책의 목록, 해</td><td>권수</td></tr>

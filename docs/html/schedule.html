@@ -8,7 +8,7 @@
 </head>
 <body>
   <h1>만드는 순서</h1>
-  <p>설계를 5월 23일까지 끝내 <code>v0.1.0</code>으로 내고, 6월 13일까지 프로그램을 만들어 <code>v1.0.0</code>으로 낸다. <code>v0.1.0</code>에는 문서와 화면 모형만 있다. 일주일을 남겨 두려고 6월 6일에 다 되는 것으로 잡았다.</p>
+  <p>설계를 5월 23일까지 끝내 <code>v0.1.0</code>으로 내고, 6월 13일까지 프로그램을 만들어 <code>v1.0.0</code>으로 낸다. <code>v0.1.0</code>에는 문서와 화면 모형만 있다. 닷새를 남겨 두려고 6월 8일에 다 되는 것으로 잡았다.</p>
   <p>이슈 하나가 브랜치 하나, PR 하나다. 누르면 이슈에 적을 글이 나온다.</p>
   <div class="issues">
     <div>
@@ -29,7 +29,7 @@
   </ul>
 
   <h2>늦어지면</h2>
-  <p>6월 6일에 이슈 8까지 못 했으면 9와 10을 줄인다. 이슈 1에서 8은 빼지 않는다. “여유가 되면”은 시작하지 않는다.</p>
+  <p>6월 6일에 이슈 8까지 못 했으면 10을 줄여 좁은 화면만 본다. 이슈 1에서 9는 빼지 않는다. “여유가 되면”은 시작하지 않는다.</p>
 
   <h2>이슈 하나를 끝내는 차례</h2>
   <ol>
@@ -49,7 +49,7 @@
       for (const [one, button] of buttons) button.setAttribute('aria-pressed', one === issue);
       const checks = el('ul');
       const tests = TESTS.filter((test) => test[3] === issue.number);
-      checks.append(...(tests.length ? tests.map(([, action, result]) => el('li', `${action}: ${result}`)) : [el('li', '화면 셋을 링크로 한 바퀴 돌아본다')]));
+      checks.append(...tests.map(([, action, result]) => el('li', `${action}: ${result}`)));
       at('issue').replaceChildren(
         el('h2', `${issue.number}. ${issue.title}`, { style: 'margin-top: 0.8rem' }),
         el('p', [issue.features.join(', '), issue.first && `먼저 할 것: ${issue.first}`, issue.isExtra ? issue.due : `${issue.due}까지`].filter(Boolean).join(' · '), { class: 'quiet' }),

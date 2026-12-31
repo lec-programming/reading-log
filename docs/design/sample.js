@@ -28,7 +28,7 @@ const MORE = [
 const PLAIN = { id: 90, title: '모비 딕', author: '', finished: '', stars: 0, note: '' };
 const LONG = [
   { id: 91, title: '이상한 나라의 앨리스와 거울 나라의 앨리스를 한 권으로 묶고 처음 나온 그림까지 모두 실은 두꺼운 책', author: '루이스 캐럴 글, 존 테니얼 그림', finished: '2026-12-05', stars: 3,
-    note: '이야기는 꿈처럼 이어지는데 말장난이 많아서 우리말로 옮긴 사람이 고생했겠다. 그림을 먼저 보고 읽으면 훨씬 잘 읽힌다. 체셔 고양이가 웃음만 남기고 사라지는 장면이 가장 좋았고, 재판 장면은 어수선해서 두 번 읽었다. 거울 나라는 체스를 알면 더 재미있을 것 같다. 두꺼워서 들고 다니기는 어렵고, 자기 전에 한 장씩 읽기에 알맞다. 다음에는 원문도 조금 읽어 보고 싶다.' },
+    note: '이야기는 꿈처럼 이어지는데 말장난이 많아서 우리말로 옮긴 사람이 고생했겠다. 그림을 먼저 보고 읽으면 훨씬 잘 읽힌다. 체셔 고양이가 웃음만 남기고 사라지는 장면이 가장 좋았고, 재판 장면은 어수선해서 두 번 읽었다. 거울 나라는 체스를 알면 더 재미있을 것 같다. 들고 다니기는 어렵고, 자기 전에 한 장씩 읽기에 알맞다. 다음에는 원문도 읽고 싶다.' },
   { id: 92, title: '띄어쓰기없이길게적은제목도화면밖으로나가지않고다음줄로꺾여야합니다', author: '', finished: '2026-12-01', stars: 0, note: '' },
 ];
 
@@ -47,10 +47,11 @@ const day = (date) => {
 const sortDone = (books) => books.filter((book) => book.finished).sort((a, b) => b.finished.localeCompare(a.finished) || b.id - a.id);
 const sortReading = (books) => books.filter((book) => !book.finished).sort((a, b) => b.id - a.id);
 const countInYear = (books, year = TODAY.slice(0, 4)) => books.filter((book) => book.finished.startsWith(year)).length;
-// 틀린 칸의 이름과 까닭. 비어 있으면 저장해도 된다.
-const checkBook = (book) => ({
+// 틀린 칸의 이름과 까닭. 비어 있으면 저장해도 된다. 날짜를 덜 적으면 값이 비므로 칸에 직접 물어본다.
+const checkBook = (book, dateInput) => ({
   ...(book.title.trim() ? {} : { title: '제목을 적어 주세요' }),
   ...(book.finished > TODAY ? { finished: '아직 오지 않은 날입니다' } : {}),
+  ...(dateInput.validity.badInput ? { finished: '날짜를 끝까지 적어 주세요' } : {}),
 });
 
 const make = (tag, text = '', className = '') => {

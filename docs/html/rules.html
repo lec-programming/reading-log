@@ -38,6 +38,7 @@
     <tr><td>제목도 비우고 날짜도 내일</td><td>두 칸에 모두 까닭이 나온다. 커서는 제목으로 간다</td><td>3</td></tr>
     <tr><td>이미 있는 “어린 왕자”를 또 저장</td><td>그대로 넣는다. 두 번 읽은 것이다</td><td>날짜에 따라</td></tr>
     <tr><td>제목에 <code>&lt;b&gt;</code>가 들어 있음</td><td>굵어지지 않고 적은 글자 그대로 보인다</td><td>3</td></tr>
+    <tr><td>날짜를 덜 적거나 없는 날짜를 적고 저장</td><td>“날짜를 끝까지 적어 주세요”. 비운 것으로 여기지 않는다</td><td>3</td></tr>
     <tr><td>101번째 글자를 침</td><td>더 들어가지 않는다</td><td>3</td></tr>
     <tr><td>저장을 빠르게 두 번 누름</td><td>한 권만 들어간다</td><td>3</td></tr>
   </table></div>
@@ -52,9 +53,12 @@
     <tr><td>올해 읽은 책</td><td>“5월 12일”처럼 나온다</td></tr>
     <tr><td>올해가 아닌 책</td><td>“2026년 12월 28일”처럼 연도가 붙는다</td></tr>
     <tr><td>별점을 적지 않음</td><td>별 자리를 비워 둔다. 빈 별 다섯 개를 그리면 0점으로 보인다</td></tr>
+    <tr><td>없는 번호로 한 권 보기나 책 쓰기를 엶</td><td>“그런 책이 없습니다”와 목록으로 가는 길이 나온다</td></tr>
+    <tr><td>저장한 것을 읽지 못함</td><td>어느 화면을 열어도 까닭만 나온다. 넣거나 고칠 수 없다</td></tr>
   </table></div>
 
   <h2>고치고 지울 때</h2>
+  <p>되돌릴 수 없는 일에만 묻는다. 고치는 것은 다시 고치면 되므로 묻지 않는다.</p>
   <div class="table"><table>
     <tr><th>이렇게 하면</th><th>이렇게 된다</th><th>올해 권수</th></tr>
     <tr><td>“노인과 바다”에 다 읽은 날을 오늘로 적음</td><td>“다 읽은 책” 맨 위로 옮겨 간다</td><td>4</td></tr>
@@ -63,14 +67,18 @@
     <tr><td>“1984”를 지움</td><td>묻고 나서 사라진다</td><td>3</td></tr>
     <tr><td>지울지 묻는 상자에서 그만두기</td><td>아무 일도 없다</td><td>3</td></tr>
     <tr><td>고친 것 없이 저장</td><td>그대로다</td><td>3</td></tr>
+    <tr><td>다른 창에서 이미 지운 책을 고쳐 저장</td><td>저장하지 않고 “그런 책이 없습니다”라고 알린다</td><td>그대로</td></tr>
+    <tr><td>지웠는데 저장하지 못함</td><td>지우지 못했다고 알린다. 책은 그대로 있다</td><td>그대로</td></tr>
   </table></div>
 
   <h2>그만둘 때</h2>
   <div class="table"><table>
     <tr><th>이런 때에 그만두기를 누르면</th><th>이렇게 된다</th></tr>
     <tr><td>아무것도 적지 않았거나 고치지 않았다</td><td>묻지 않고 돌아간다</td></tr>
+    <tr><td>다 읽었습니다를 눌러 와서 아무것도 하지 않았다</td><td>묻지 않고 돌아간다. 오늘은 내가 적은 것이 아니다</td></tr>
     <tr><td>무언가 적었거나 고쳤다</td><td>“적은 것을 두고 나갈까요?”라고 묻는다</td></tr>
   </table></div>
+  <p>브라우저의 뒤로 가기나 창 닫기에는 묻지 않는다.</p>
 
   <h2>놓치기 쉬운 것</h2>
   <div class="table"><table>
@@ -89,7 +97,7 @@
     const at = (id) => document.getElementById(id);
     const show = () => {
       const book = { ...PLAIN, id: 6, title: at('title').value.trim(), finished: at('finished').value };
-      const errors = Object.values(checkBook(book));
+      const errors = Object.values(checkBook(book, at('finished')));
       const books = errors.length ? BOOKS : [...BOOKS, book];
       at('verdict').className = errors.length ? 'bad' : 'good';
       at('verdict').textContent = errors.length ? `저장하지 않는다. ${errors.map((error) => `“${error}”`).join(', ')}` : `저장한다. 올해 ${countInYear(books)}권`;
