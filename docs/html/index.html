@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한눈에 · 독서 기록 설계</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav aria-label="설계 문서">
+    <a href="index.html" aria-current="page">한눈에</a>
+    <a href="data.html">자료 구조</a>
+    <a href="rules.html">움직임과 예외</a>
+    <a href="screens.html">화면</a>
+  </nav>
+  <h1>독서 기록</h1>
+  <p>읽은 책을 한 줄 느낌과 함께 적어 두고, 올해 몇 권 읽었는지 보여 준다.</p>
+  <p class="quiet">글로 쓴 계획 <code>docs/text</code>를 구체화한 문서다. 계획과 다르면 계획이 맞다.</p>
+
+  <h2>화면은 셋</h2>
+  <div class="flow">
+    <a href="screens.html#list"><b>목록</b><small>올해 권수와 책들</small></a>
+    <span aria-hidden="true">→</span>
+    <a href="screens.html#book"><b>한 권 보기</b><small>모두 보고, 지운다</small></a>
+    <span aria-hidden="true">→</span>
+    <a href="screens.html#edit"><b>책 쓰기</b><small>넣기와 고치기</small></a>
+  </div>
+  <p>목록의 <b>책 넣기</b>를 누르면 책 쓰기로 바로 간다.</p>
+
+  <h2>만드는 순서</h2>
+  <div class="table"><table>
+    <tr><th>순서</th><th>만들 것</th><th>이렇게 되면 끝</th></tr>
+    <tr><td>1</td><td>목록 보기</td><td>예시 책 다섯 권이 차례대로 나오고 “올해 3권”이라고 나온다</td></tr>
+    <tr><td>2</td><td>책 넣기</td><td>넣은 책이 목록에 나온다. 제목이 없으면 넣지 않는다</td></tr>
+    <tr><td>3</td><td>저장</td><td>브라우저를 껐다 켜도 넣은 책이 남아 있다</td></tr>
+    <tr><td>4</td><td>한 권 보기와 고치기</td><td>다 읽은 날을 적으면 “읽는 중”에서 “다 읽은 책”으로 옮겨 간다</td></tr>
+    <tr><td>5</td><td>지우기</td><td>한 번 묻고, 지우면 올해 권수도 줄어든다</td></tr>
+  </table></div>
+  <p>순서 하나가 이슈 하나, PR 하나다. 하나를 끝낼 때마다 실행해서 확인한다.</p>
+
+  <h2>만들지 않는 것</h2>
+  <p>회원 가입, 다른 기기와 맞추기, 책 표지와 책 정보 불러오기, 책 추천</p>
+</body>
+</html>
