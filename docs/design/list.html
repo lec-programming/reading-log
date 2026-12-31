@@ -21,6 +21,7 @@
     const at = (id) => document.getElementById(id);
     const isMany = query.has('many') || query.has('extra');
     const books = query.has('empty') ? []
+      : query.has('first') ? [BOOKS[3]]
       : query.has('reading') ? [BOOKS[3], PLAIN]
       : query.has('long') ? [...BOOKS, ...LONG]
       : isMany ? [...BOOKS, ...MORE]

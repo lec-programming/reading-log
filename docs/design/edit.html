@@ -65,7 +65,9 @@
     const before = JSON.stringify(read());
     const example = { title: '노인과 바다', author: '헤밍웨이', finished: '', stars: 0, note: '' };
     if (query.has('today')) at('finished').value = TODAY;
-    if (query.has('typed') || query.has('leave')) fill(example);
+    if (query.has('leave')) fill(example);
+    const typed = BOOKS.find((book) => book.id === Number(query.get('fill')));
+    if (typed) fill(typed);
     if (query.has('wrong')) fill({ ...example, title: '', finished: '2027-05-18' });
     if (query.has('fail')) fill({ ...example, finished: TODAY, stars: 5, note: '잡은 고기보다 버틴 하루가 남는다' });
     showLength();
