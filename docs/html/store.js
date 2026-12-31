@@ -30,8 +30,12 @@ function removeBook(log, id) {
   return { ...log, books: log.books.filter((book) => book.id !== id) };
 }
 
+function loadLog() {
+  return parseLog(localStorage.getItem(KEY));
+}
+
 function saveLog(change) {
-  const log = change(parseLog(localStorage.getItem(KEY))); // 바로 전에 다시 읽는다
+  const log = change(loadLog()); // 바로 전에 다시 읽는다
   localStorage.setItem(KEY, JSON.stringify(log)); // 자리가 없으면 오류가 난다
   return log;
 }
