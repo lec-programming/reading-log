@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한 권 보기 · 독서 기록 화면 모형</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a href="list.html">목록으로</a></header>
+  <h1 id="title"></h1>
+  <dl>
+    <dt>지은이</dt><dd id="author"></dd>
+    <dt>다 읽은 날</dt><dd id="finished"></dd>
+    <dt>별점</dt><dd id="stars"></dd>
+    <dt>한 줄 느낌</dt><dd id="note"></dd>
+  </dl>
+  <div class="actions">
+    <a class="button" id="edit">고치기</a>
+    <button class="danger" id="remove">지우기</button>
+  </div>
+  <div class="ask" id="ask" role="alertdialog" aria-labelledby="question" hidden>
+    <p id="question"></p>
+    <div class="actions">
+      <a class="button danger" id="yes">지우기</a>
+      <button id="no">그만두기</button>
+    </div>
+  </div>
+  <p class="mock">화면 모형입니다. 고치거나 지워도 저장하지 않습니다.</p>
+
+  <script src="sample.js"></script>
+  <script>
+    const book = picked ?? BOOKS.at(-1);
+    const put = (id, text) => { document.getElementById(id).textContent = text || '적지 않음'; };
+    put('title', book.title);
+    put('author', book.author);
+    put('finished', book.finished ? day(book.finished) : '읽는 중');
+    put('stars', book.stars ? stars(book.stars) : '');
+    put('note', book.note);
+    if (book.stars) document.getElementById('stars').className = 'stars';
+    put('question', `“${book.title}”의 기록을 지울까요? 되돌릴 수 없습니다.`);
+    document.getElementById('edit').href = `edit.html?id=${book.id}`;
+    document.getElementById('yes').href = `list.html?deleted=${book.id}`;
+    const ask = document.getElementById('ask');
+    document.getElementById('remove').onclick = () => { ask.hidden = false; document.getElementById('no').focus(); };
+    document.getElementById('no').onclick = () => { ask.hidden = true; document.getElementById('remove').focus(); };
+  </script>
+</body>
+</html>

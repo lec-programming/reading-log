@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자료 구조 · 독서 기록 설계</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav aria-label="설계 문서">
+    <a href="index.html">한눈에</a>
+    <a href="data.html" aria-current="page">자료 구조</a>
+    <a href="rules.html">움직임과 예외</a>
+    <a href="screens.html">화면</a>
+  </nav>
+  <h1>자료 구조</h1>
+  <p>책 한 권이 기록 하나다. 기록을 모은 목록 하나를 저장한다.</p>
+
+  <h2>책 한 권</h2>
+  <div class="table"><table>
+    <tr><th>이름</th><th>무엇</th><th>종류</th><th>비워도 되나</th></tr>
+    <tr><td><code>id</code></td><td>번호</td><td>정수</td><td>저절로 매긴다</td></tr>
+    <tr><td><code>title</code></td><td>제목</td><td>글</td><td>안 된다</td></tr>
+    <tr><td><code>author</code></td><td>지은이</td><td>글</td><td>된다</td></tr>
+    <tr><td><code>finished</code></td><td>다 읽은 날</td><td>글 <code>2027-05-12</code></td><td>된다. 비었으면 읽는 중이다</td></tr>
+    <tr><td><code>stars</code></td><td>별점</td><td>정수 1에서 5</td><td>된다. 0이면 적지 않은 것이다</td></tr>
+    <tr><td><code>note</code></td><td>한 줄 느낌</td><td>글</td><td>된다</td></tr>
+  </table></div>
+
+  <h2>저장한 것과 보이는 것</h2>
+  <p>책을 골라 견주어 본다. 오늘은 2027년 5월 17일이라고 친다.</p>
+  <div class="pick" id="pick"></div>
+  <div class="pair">
+    <div><h3>저장한 것</h3><pre id="saved"></pre></div>
+    <div><h3>계산해서 보여 주는 것</h3><dl id="shown"></dl></div>
+  </div>
+
+  <h2>왜 이렇게 정했나</h2>
+  <div class="table"><table>
+    <tr><th>정한 것</th><th>까닭</th></tr>
+    <tr><td>번호 <code>id</code>를 둔다</td><td>같은 책을 두 번 읽으면 제목도 지은이도 같다. 무엇을 지울지 번호로 가린다</td></tr>
+    <tr><td>지운 번호는 다시 쓰지 않는다</td><td>다음 번호 <code>nextId</code>를 함께 저장한다</td></tr>
+    <tr><td>“읽는 중”을 저장하지 않는다</td><td>다 읽은 날이 비었는지 보면 안다. 두 군데에 적으면 어긋날 수 있다</td></tr>
+    <tr><td>올해 권수를 저장하지 않는다</td><td>그때그때 센다. 저장해 두면 해가 바뀔 때 틀린다</td></tr>
+    <tr><td>날짜를 <code>2027-05-12</code> 모양으로 적는다</td><td>글자 순서가 곧 날짜 순서라 그대로 견줄 수 있다</td></tr>
+  </table></div>
+
+  <h2>어디에 저장하나</h2>
+  <p>브라우저의 <code>localStorage</code>에 <code>reading-log</code>라는 이름으로 넣는다. 전체 모양은 이렇다.</p>
+  <pre>{ "nextId": 6, "books": [ 책, 책, 책, … ] }</pre>
+  <p>브라우저의 사이트 데이터를 지우면 함께 지워진다. 그래서 파일로 내보내기를 “여유가 되면”에 두었다.</p>
+
+  <script src="../design/sample.js"></script>
+  <script>
+    const show = (book) => {
+      for (const button of document.querySelectorAll('#pick button')) button.setAttribute('aria-pressed', button.value === String(book.id));
+      document.getElementById('saved').textContent = JSON.stringify(book, null, 2);
+      const isThisYear = book.finished.slice(0, 4) === TODAY.slice(0, 4);
+      const rows = [
+        ['자리', book.finished ? '다 읽은 책' : '읽는 중'],
+        ['날짜', book.finished ? day(book.finished) : '없음'],
+        ['별점', book.stars ? stars(book.stars) : '적지 않음'],
+        ['올해 권수', isThisYear ? '센다' : `세지 않는다. ${book.finished ? '작년에 읽었다' : '아직 읽는 중이다'}`],
+      ];
+      document.getElementById('shown').replaceChildren(...rows.flatMap((row) => row.map((text, i) => {
+        const cell = document.createElement(i ? 'dd' : 'dt');
+        cell.textContent = text;
+        return cell;
+      })));
+    };
+    document.getElementById('pick').append(...BOOKS.map((book) => {
+      const button = document.createElement('button');
+      button.value = book.id;
+      button.textContent = book.title;
+      button.onclick = () => show(book);
+      return button;
+    }));
+    show(BOOKS.at(-1));
+  </script>
+</body>
+</html>
