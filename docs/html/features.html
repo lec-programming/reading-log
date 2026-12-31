@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기능 · 독서 기록 설계</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>기능</h1>
+  <p>번호는 이슈와 확인표에서도 그대로 부른다. F1부터 F3까지가 되면 <code>v1.0.0</code>이다. F4부터는 그 뒤에 시작한다.</p>
+  <div id="features"></div>
+
+  <h2>떠올랐지만 만들지 않는 것</h2>
+  <p>만들다가 떠오른 기능은 코드가 아니라 여기에 적는다.</p>
+  <div class="table"><table>
+    <tr><th>기능</th><th>왜 안 만드나</th></tr>
+    <tr><td>같은 책을 여러 번 읽은 것을 묶어 보기</td><td>한 해에 한 번 있을까 말까다</td></tr>
+    <tr><td>다시 읽고 싶은 책에 표시하기</td><td>별점 다섯 개로 알 수 있다</td></tr>
+    <tr><td>어두운 화면</td><td>모양을 두 번 확인해야 한다</td></tr>
+  </table></div>
+
+  <script src="docs.js"></script>
+  <script src="tasks.js"></script>
+  <script>
+    document.getElementById('features').append(...FEATURES.map((feature) => {
+      const part = el('section');
+      const issues = ISSUES.filter((issue) => issue.features.includes(feature.id));
+      const tests = TESTS.map((test, i) => [i + 1, test[3]]).filter(([, issue]) => issues.some(({ number }) => number === issue)).map(([n]) => n);
+      const body = el('div', '', { class: 'screen' });
+      const text = el('div');
+      const list = el('ul');
+      list.append(...feature.done.map((line) => el('li', line)));
+      const where = el('p');
+      where.append('화면: ', el('a', '모든 모습 보기', { href: `screens.html#${feature.screen}` }));
+      const work = el('p');
+      work.append('이슈: ', ...issues.flatMap(({ number }, i) => [i ? ', ' : '', el('a', `${number}번`, { href: `schedule.html#${number}` })]));
+      const check = el('p');
+      check.append('확인: ', el('a', `확인표 ${tests.join(', ')}번`, { href: 'tests.html' }));
+      text.append(el('p', feature.what), el('h3', '이렇게 되면 끝'), list, where, work, check);
+      body.append(el('iframe', '', { class: 'short', src: `../design/${feature.mock}${feature.mock.includes('?') ? '&' : '?'}bare`, title: `${feature.name} 모형`, loading: 'lazy' }), text);
+      part.append(el('h2', `${feature.id}. ${feature.name}${feature.isExtra ? ' (여유)' : ''}`, { id: feature.id }), body);
+      return part;
+    }));
+  </script>
+</body>
+</html>

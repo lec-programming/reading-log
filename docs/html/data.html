@@ -7,24 +7,18 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav aria-label="설계 문서">
-    <a href="index.html">한눈에</a>
-    <a href="data.html" aria-current="page">자료 구조</a>
-    <a href="rules.html">움직임과 예외</a>
-    <a href="screens.html">화면</a>
-  </nav>
   <h1>자료 구조</h1>
   <p>책 한 권이 기록 하나다. 기록을 모은 목록 하나를 저장한다.</p>
 
   <h2>책 한 권</h2>
   <div class="table"><table>
     <tr><th>이름</th><th>무엇</th><th>종류</th><th>비워도 되나</th></tr>
-    <tr><td><code>id</code></td><td>번호</td><td>정수</td><td>저절로 매긴다</td></tr>
-    <tr><td><code>title</code></td><td>제목</td><td>글</td><td>안 된다</td></tr>
-    <tr><td><code>author</code></td><td>지은이</td><td>글</td><td>된다</td></tr>
+    <tr><td><code>id</code></td><td>번호</td><td>1부터 커지는 정수</td><td>저절로 매긴다</td></tr>
+    <tr><td><code>title</code></td><td>제목</td><td>글, 100자까지</td><td>안 된다</td></tr>
+    <tr><td><code>author</code></td><td>지은이</td><td>글, 50자까지</td><td>된다</td></tr>
     <tr><td><code>finished</code></td><td>다 읽은 날</td><td>글 <code>2027-05-12</code></td><td>된다. 비었으면 읽는 중이다</td></tr>
     <tr><td><code>stars</code></td><td>별점</td><td>정수 1에서 5</td><td>된다. 0이면 적지 않은 것이다</td></tr>
-    <tr><td><code>note</code></td><td>한 줄 느낌</td><td>글</td><td>된다</td></tr>
+    <tr><td><code>note</code></td><td>한 줄 느낌</td><td>글, 200자까지</td><td>된다</td></tr>
   </table></div>
 
   <h2>저장한 것과 보이는 것</h2>
@@ -39,43 +33,102 @@
   <div class="table"><table>
     <tr><th>정한 것</th><th>까닭</th></tr>
     <tr><td>번호 <code>id</code>를 둔다</td><td>같은 책을 두 번 읽으면 제목도 지은이도 같다. 무엇을 지울지 번호로 가린다</td></tr>
-    <tr><td>지운 번호는 다시 쓰지 않는다</td><td>다음 번호 <code>nextId</code>를 함께 저장한다</td></tr>
     <tr><td>“읽는 중”을 저장하지 않는다</td><td>다 읽은 날이 비었는지 보면 안다. 두 군데에 적으면 어긋날 수 있다</td></tr>
     <tr><td>올해 권수를 저장하지 않는다</td><td>그때그때 센다. 저장해 두면 해가 바뀔 때 틀린다</td></tr>
     <tr><td>날짜를 <code>2027-05-12</code> 모양으로 적는다</td><td>글자 순서가 곧 날짜 순서라 그대로 견줄 수 있다</td></tr>
+    <tr><td>비운 칸도 이름은 남긴다</td><td>칸이 있는지 없는지를 따로 살피지 않아도 된다</td></tr>
   </table></div>
 
-  <h2>어디에 저장하나</h2>
-  <p>브라우저의 <code>localStorage</code>에 <code>reading-log</code>라는 이름으로 넣는다. 전체 모양은 이렇다.</p>
-  <pre>{ "nextId": 6, "books": [ 책, 책, 책, … ] }</pre>
-  <p>브라우저의 사이트 데이터를 지우면 함께 지워진다. 그래서 파일로 내보내기를 “여유가 되면”에 두었다.</p>
+  <h2>통째로 저장하는 모양</h2>
+  <p>책의 목록에 두 가지를 더해 저장한다. 한 걸음씩 눌러 보면 <code>nextId</code>가 왜 있는지 보인다.</p>
+  <div class="steps">
+    <button type="button" id="back">이전</button>
+    <span id="what" aria-live="polite"></span>
+    <button type="button" id="forward">다음</button>
+  </div>
+  <div class="pair">
+    <pre id="log"></pre>
+    <div><p id="why"></p></div>
+  </div>
+  <div class="table"><table>
+    <tr><th>이름</th><th>뜻</th></tr>
+    <tr><td><code>version</code></td><td>저장한 모양의 번호. 나중에 모양을 바꾸면 옛 기록을 알아보고 옮긴다</td></tr>
+    <tr><td><code>nextId</code></td><td>다음에 넣을 책의 번호. 지운 번호를 다시 쓰지 않는다</td></tr>
+    <tr><td><code>books</code></td><td>책의 목록. 넣은 차례대로 두고, 보여 줄 때 늘어놓는다</td></tr>
+  </table></div>
 
+  <h2>읽을 때 살피는 것</h2>
+  <p>저장한 글자가 늘 멀쩡하지는 않다. 골라 보면 프로그램이 어떻게 하는지 나온다.</p>
+  <div class="pick" id="texts"></div>
+  <div class="pair">
+    <div><h3>저장되어 있는 글자</h3><pre id="text"></pre></div>
+    <div><h3>프로그램이 하는 일</h3><p id="result"></p></div>
+  </div>
+
+  <h2>어디에 저장하나</h2>
+  <p>브라우저의 <code>localStorage</code>에 <code>reading-log</code>라는 이름으로 넣는다.</p>
+  <div class="table"><table>
+    <tr><th>물음</th><th>답</th></tr>
+    <tr><td>얼마나 들어가나</td><td>보통 5MB까지다. 책 하나를 1KB로 넉넉히 잡아도 천 권이면 1MB다</td></tr>
+    <tr><td>껐다 켜도 남나</td><td>남는다. 비밀 창에서 넣은 것은 창을 닫으면 사라진다</td></tr>
+    <tr><td>휴대폰에서도 보이나</td><td>안 보인다. 브라우저와 컴퓨터마다 따로다</td></tr>
+    <tr><td>언제 사라지나</td><td>브라우저의 사이트 데이터를 지우면 함께 사라진다. 그래서 내보내기를 “여유가 되면”에 두었다</td></tr>
+    <tr><td>남이 볼 수 있나</td><td>같은 컴퓨터를 쓰는 사람은 볼 수 있다. 숨겨야 하는 것은 적지 않는다</td></tr>
+  </table></div>
+
+  <script src="docs.js"></script>
   <script src="../design/sample.js"></script>
+  <script src="store.js"></script>
   <script>
-    const show = (book) => {
-      for (const button of document.querySelectorAll('#pick button')) button.setAttribute('aria-pressed', button.value === String(book.id));
-      document.getElementById('saved').textContent = JSON.stringify(book, null, 2);
-      const isThisYear = book.finished.slice(0, 4) === TODAY.slice(0, 4);
+    const at = (id) => document.getElementById(id);
+
+    choose(at('pick'), BOOKS.map((book) => book.title), (i) => {
+      const book = BOOKS[i];
+      at('saved').textContent = JSON.stringify(book, null, 2);
+      const isThisYear = countInYear([book]) === 1;
       const rows = [
         ['자리', book.finished ? '다 읽은 책' : '읽는 중'],
         ['날짜', book.finished ? day(book.finished) : '없음'],
         ['별점', book.stars ? stars(book.stars) : '적지 않음'],
         ['올해 권수', isThisYear ? '센다' : `세지 않는다. ${book.finished ? '작년에 읽었다' : '아직 읽는 중이다'}`],
       ];
-      document.getElementById('shown').replaceChildren(...rows.flatMap((row) => row.map((text, i) => {
-        const cell = document.createElement(i ? 'dd' : 'dt');
-        cell.textContent = text;
-        return cell;
-      })));
+      at('shown').replaceChildren(...rows.flatMap(([name, value]) => [el('dt', name), el('dd', value)]));
+    }, BOOKS.length - 1);
+
+    const blank = { author: '', finished: '', stars: 0, note: '' };
+    const LIFE = [
+      ['처음', '아무것도 넣지 않았다. 다음 번호는 1이다.', () => parseLog(null)],
+      ['“1984”를 넣는다', '1번을 받았다. 다음 번호가 2가 됐다.', (log) => addBook(log, { title: '1984', ...blank })],
+      ['“모모”를 넣는다', '2번을 받았다. 다음 번호는 3이다.', (log) => addBook(log, { title: '모모', ...blank })],
+      ['“1984”를 다 읽었다', '1번 책의 다 읽은 날이 채워졌다. “읽는 중”이라는 표시를 따로 고칠 일이 없다.', (log) => changeBook(log, 1, { finished: TODAY, stars: 5 })],
+      ['“모모”를 지운다', '2번이 사라졌다. 다음 번호는 그대로 3이다.', (log) => removeBook(log, 2)],
+      ['“데미안”을 넣는다', '2번이 아니라 3번을 받는다. 예전에 2번을 가리키던 주소를 열어도 다른 책이 나오지 않는다.', (log) => addBook(log, { title: '데미안', ...blank })],
+    ];
+    let step = 0;
+    const show = () => {
+      const log = LIFE.slice(0, step + 1).reduce((before, [, , change]) => change(before), null);
+      at('what').textContent = `${step + 1} / ${LIFE.length} ${LIFE[step][0]}`;
+      at('why').textContent = LIFE[step][1];
+      at('log').textContent = JSON.stringify(log, null, 2).replace(/\{\n\s+"id"[^}]*\}/g, (book) => book.replace(/\n\s+/g, ' '));
+      at('back').disabled = step === 0;
+      at('forward').disabled = step === LIFE.length - 1;
     };
-    document.getElementById('pick').append(...BOOKS.map((book) => {
-      const button = document.createElement('button');
-      button.value = book.id;
-      button.textContent = book.title;
-      button.onclick = () => show(book);
-      return button;
-    }));
-    show(BOOKS.at(-1));
+    at('back').onclick = () => { step -= 1; show(); };
+    at('forward').onclick = () => { step += 1; show(); };
+    show();
+
+    const good = JSON.stringify({ version: 1, nextId: 2, books: [BOOKS[0]] });
+    const TEXTS = [['없음', null], ['멀쩡함', good], ['중간에 끊김', good.slice(0, 60)], ['새 판에서 저장함', good.replace('"version":1', '"version":2')]];
+    choose(at('texts'), TEXTS.map(([name]) => name), (i) => {
+      const text = TEXTS[i][1];
+      at('text').textContent = text ?? '(없음)';
+      try {
+        const { books } = parseLog(text);
+        at('result').textContent = books.length ? `${books.length}권을 읽어 목록을 그린다.` : '처음 쓰는 것이다. 빈 기록으로 시작한다.';
+      } catch {
+        at('result').textContent = '“저장한 기록을 읽지 못했습니다. 기록은 지우지 않고 그대로 두었습니다.”라고 알린다. 빈 기록으로 덮어쓰지 않는다.';
+      }
+    }, 2);
   </script>
 </body>
 </html>

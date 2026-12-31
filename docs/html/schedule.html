@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>만드는 순서 · 독서 기록 설계</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>만드는 순서</h1>
+  <p>설계를 5월 23일까지 끝내고, 6월 13일까지 <code>v1.0.0</code>을 낸다. 일주일을 남겨 두려고 6월 6일에 다 되는 것으로 잡았다.</p>
+  <p>이슈 하나가 브랜치 하나, PR 하나다. 누르면 이슈에 적을 글이 나온다.</p>
+  <div class="issues">
+    <div>
+      <h3>꼭 만들 것</h3>
+      <ol id="must"></ol>
+      <h3>여유가 되면</h3>
+      <ol id="extra"></ol>
+    </div>
+    <div class="issue" id="issue" aria-live="polite"></div>
+  </div>
+
+  <h2>왜 이 순서인가</h2>
+  <ul>
+    <li><b>보이는 것부터</b> 만든다. 예시 책이 나오면 넣기를 만들기 전에도 차례와 권수를 확인할 수 있다.</li>
+    <li>저장은 넣기와 함께 한다. 따로 하면 넣는 코드를 두 번 고친다.</li>
+    <li>지우기는 뒤에 한다. 그 전에는 개발자 도구에서 통째로 비우면 된다.</li>
+    <li>내보내기가 돌아보기보다 먼저다. 기록을 잃는 것이 막대를 못 보는 것보다 아프다.</li>
+  </ul>
+
+  <h2>늦어지면</h2>
+  <p>6월 6일에 이슈 8까지 못 했으면 9와 10을 줄인다. 이슈 1에서 8은 빼지 않는다. “여유가 되면”은 시작하지 않는다.</p>
+
+  <h2>이슈 하나를 끝내는 차례</h2>
+  <ol>
+    <li>이슈를 읽고 <code>main</code>에서 브랜치를 만든다.</li>
+    <li>AI에게 이 이슈만 부탁한다. “건드리지 말 것”도 함께 적어 준다.</li>
+    <li>바뀐 줄을 읽는다. 모르는 줄이 있으면 묻는다.</li>
+    <li>“확인”을 하나씩 해 본다.</li>
+    <li>PR에 무엇을 바꿨고 어떻게 확인했는지 적고 합친다.</li>
+  </ol>
+
+  <script src="docs.js"></script>
+  <script src="tasks.js"></script>
+  <script>
+    const at = (id) => document.getElementById(id);
+    const buttons = new Map();
+    const show = (issue) => {
+      for (const [one, button] of buttons) button.setAttribute('aria-pressed', one === issue);
+      const checks = el('ul');
+      const tests = TESTS.filter((test) => test[3] === issue.number);
+      checks.append(...(tests.length ? tests.map(([, action, result]) => el('li', `${action}: ${result}`)) : [el('li', '화면 셋을 링크로 한 바퀴 돌아본다')]));
+      at('issue').replaceChildren(
+        el('h2', `${issue.number}. ${issue.title}`, { style: 'margin-top: 0.8rem' }),
+        el('p', [issue.features.join(', '), issue.first && `먼저 할 것: ${issue.first}`, issue.isExtra ? issue.due : `${issue.due}까지`].filter(Boolean).join(' · '), { class: 'quiet' }),
+        el('h3', '지금'), el('p', issue.now), el('h3', '바라는 것'), el('p', issue.want),
+        el('h3', '확인'), checks, el('h3', '건드리지 말 것'), el('p', issue.keep),
+      );
+    };
+    for (const issue of ISSUES) {
+      const line = el('li');
+      const button = el('button', '', { type: 'button' });
+      button.append(el('span', issue.number), el('span', issue.title), el('small', issue.due));
+      button.onclick = () => {
+        show(issue);
+        at('issue').scrollIntoView({ block: 'nearest' });
+      };
+      buttons.set(issue, button);
+      line.append(button);
+      at(issue.isExtra ? 'extra' : 'must').append(line);
+    }
+    show(ISSUES[Number(location.hash.slice(1)) - 1] ?? ISSUES[2]);
+  </script>
+</body>
+</html>

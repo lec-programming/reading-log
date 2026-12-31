@@ -7,46 +7,105 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav aria-label="설계 문서">
-    <a href="index.html">한눈에</a>
-    <a href="data.html">자료 구조</a>
-    <a href="rules.html">움직임과 예외</a>
-    <a href="screens.html" aria-current="page">화면</a>
-  </nav>
   <h1>화면</h1>
-  <p><code>docs/design</code>의 모형을 그대로 불러왔다. 눌러 볼 수 있고, 저장은 하지 않는다. 모형을 고치면 여기도 함께 바뀐다.</p>
+  <p><code>docs/design</code>의 모형을 그대로 불러왔다. 눌러 볼 수 있고, 저장은 하지 않는다. 모형을 고치면 여기도 함께 바뀐다. 한꺼번에 보려면 <a href="../design/index.html">모형 모두 보기</a>를 연다.</p>
 
   <h2 id="list">목록</h2>
+  <div class="pick" id="listStates"></div>
   <div class="screen">
-    <iframe src="../design/list.html" title="목록 모형"></iframe>
-    <ol>
-      <li>맨 위에 <b>올해 권수</b>가 가장 크게 나온다. 이 프로그램을 여는 까닭이다.</li>
-      <li><b>읽는 중</b>이 먼저, <b>다 읽은 책</b>이 나중에 나온다. 다 읽은 책은 최근에 읽은 것부터다.</li>
-      <li>작년에 읽은 책은 목록에 나오지만 올해 권수에는 세지 않는다.</li>
-      <li>책을 누르면 <a href="#book">한 권 보기</a>로 간다.</li>
-      <li>모형 아래의 <b>책이 없을 때 보기</b>는 프로그램에는 없는 단추다. 빈 화면도 미리 보려고 두었다.</li>
-    </ol>
+    <iframe id="listFrame" title="목록 모형"></iframe>
+    <div>
+      <p id="listText" aria-live="polite"></p>
+      <h3>늘 지키는 것</h3>
+      <ul>
+        <li>맨 위의 <b>올해 권수</b>가 가장 크다. 이 프로그램을 여는 까닭이다.</li>
+        <li>한 줄에 제목, 지은이, 별점, 다 읽은 날만 둔다. 느낌은 책을 눌러야 나온다.</li>
+        <li>줄 어디를 눌러도 <a href="#book">한 권 보기</a>로 간다.</li>
+      </ul>
+    </div>
   </div>
 
   <h2 id="book">한 권 보기</h2>
+  <div class="pick" id="bookStates"></div>
   <div class="screen">
-    <iframe class="short" src="../design/book.html?id=5" title="한 권 보기 모형"></iframe>
-    <ol>
-      <li>적은 것을 모두 보여 준다. 비워 둔 칸은 “적지 않음”이라고 나온다.</li>
-      <li><b>지우기</b>를 누르면 제목을 보여 주며 한 번 묻는다.</li>
-      <li>지우면 목록으로 돌아가고, 올해 권수가 줄어든다.</li>
-    </ol>
+    <iframe id="bookFrame" title="한 권 보기 모형"></iframe>
+    <div>
+      <p id="bookText" aria-live="polite"></p>
+      <h3>늘 지키는 것</h3>
+      <ul>
+        <li>적은 것을 모두 보여 준다. 고치고 지우는 일은 여기서만 한다.</li>
+        <li>지우면 목록으로 돌아가고, 올해 읽은 책이었으면 권수가 줄어든다.</li>
+      </ul>
+    </div>
   </div>
 
   <h2 id="edit">책 쓰기</h2>
+  <div class="pick" id="editStates"></div>
   <div class="screen">
-    <iframe src="../design/edit.html" title="책 쓰기 모형"></iframe>
-    <ol>
-      <li>넣을 때와 고칠 때 같은 화면을 쓴다. 고칠 때는 적어 둔 것이 채워져 있다.</li>
-      <li>꼭 적어야 하는 것은 <b>제목</b>뿐이다.</li>
-      <li>틀린 칸 바로 아래에 까닭이 나온다. 적어 둔 다른 칸은 지우지 않는다.</li>
-      <li>자세한 규칙은 <a href="rules.html">움직임과 예외</a>에 있다.</li>
-    </ol>
+    <iframe id="editFrame" title="책 쓰기 모형"></iframe>
+    <div>
+      <p id="editText" aria-live="polite"></p>
+      <h3>늘 지키는 것</h3>
+      <ul>
+        <li>넣을 때와 고칠 때 같은 화면을 쓴다. 넣고 저장하면 목록으로, 고치고 저장하면 한 권 보기로 간다.</li>
+        <li>별점은 <b>지움</b>을 눌러 비운다.</li>
+        <li>자세한 규칙은 <a href="rules.html">움직임과 예외</a>에 있다.</li>
+      </ul>
+    </div>
   </div>
+
+  <h2 id="stats">올해 돌아보기 (여유)</h2>
+  <div class="pick" id="statsStates"></div>
+  <div class="screen">
+    <iframe id="statsFrame" title="올해 돌아보기 (여유) 모형"></iframe>
+    <div>
+      <p id="statsText" aria-live="polite"></p>
+      <h3>늘 지키는 것</h3>
+      <ul>
+        <li>목록 아래의 길로 들어온다. 처음에는 올해가 나온다.</li>
+        <li>막대만 보고 짐작하지 않게 옆에 수를 적는다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="backup">내보내기와 가져오기 (여유)</h2>
+  <div class="pick" id="backupStates"></div>
+  <div class="screen">
+    <iframe id="backupFrame" title="내보내기와 가져오기 (여유) 모형"></iframe>
+    <div>
+      <p id="backupText" aria-live="polite"></p>
+      <h3>늘 지키는 것</h3>
+      <ul>
+        <li>합치지 않고 통째로 바꾼다. 두 번 읽은 책과 같은 책을 가릴 수 없다.</li>
+        <li>바꾸기 전에 반드시 묻는다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>오가는 길</h2>
+  <div class="table"><table>
+    <tr><th>여기서</th><th>이것을 누르면</th><th>여기로</th><th>까닭</th></tr>
+    <tr><td>목록</td><td>책 넣기</td><td>책 쓰기</td><td></td></tr>
+    <tr><td>목록</td><td>책 한 줄</td><td>한 권 보기</td><td></td></tr>
+    <tr><td>한 권 보기</td><td>고치기, 다 읽었습니다</td><td>책 쓰기</td><td></td></tr>
+    <tr><td>한 권 보기</td><td>지우기</td><td>목록</td><td>보던 책이 없어졌다</td></tr>
+    <tr><td>책 쓰기</td><td>넣고 저장</td><td>목록</td><td>제자리에 들어갔는지 본다</td></tr>
+    <tr><td>책 쓰기</td><td>고치고 저장</td><td>한 권 보기</td><td>고친 것을 바로 본다</td></tr>
+    <tr><td>책 쓰기</td><td>그만두기</td><td>온 곳</td><td></td></tr>
+  </table></div>
+
+  <script src="docs.js"></script>
+  <script src="../design/states.js"></script>
+  <script>
+    for (const { id, file, states } of SCREENS) {
+      choose(document.getElementById(`${id}States`), states.map((state) => state[1]), (i) => {
+        const [search, , text] = states[i];
+        document.getElementById(`${id}Frame`).src = `../design/${file}${search}${search ? '&' : '?'}bare`;
+        document.getElementById(`${id}Text`).textContent = text;
+      });
+    }
+    // 그림이 들어온 뒤에 자리가 바뀌므로 주소의 # 뒤를 한 번 더 찾아간다.
+    if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  </script>
 </body>
 </html>
