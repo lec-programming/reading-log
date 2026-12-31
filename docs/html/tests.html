@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>확인표 · 독서 기록 설계</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>확인표</h1>
+  <p>다 만든 뒤에 처음부터 끝까지 손으로 해 본다. 이슈를 하나 끝낼 때는 그 이슈만 골라서 해 본다. 시작하기 전에 기록을 비운다.</p>
+  <div class="pick" id="groups"></div>
+  <p>
+    <label>이슈 <select id="issue" style="font: inherit"></select></label>
+  </p>
+  <p><b id="count" aria-live="polite"></b> <span class="quiet">표시는 이 브라우저에만 남는다.</span> <button type="button" id="clear" style="font: inherit">표시 모두 지우기</button></p>
+  <div class="table"><table class="checks" id="tests"></table></div>
+
+  <h2>기록을 비우는 법</h2>
+  <p>개발자 도구의 콘솔에서 다음을 실행하고 새로 고친다. 진짜로 쓰는 기록이 있으면 하지 않는다.</p>
+  <pre>localStorage.removeItem('reading-log');</pre>
+
+  <h2>틀린 줄이 나오면</h2>
+  <ol>
+    <li>번호와 실제로 나온 것을 이슈로 적는다. “안 돼요”가 아니라 “4번에서 올해 3권이라고 나온다”라고 적는다.</li>
+    <li>고친 뒤에는 그 줄만이 아니라 같은 묶음을 처음부터 다시 해 본다. 고치면서 다른 줄이 틀어질 수 있다.</li>
+  </ol>
+
+  <script src="docs.js"></script>
+  <script src="tasks.js"></script>
+  <script>
+    const at = (id) => document.getElementById(id);
+    const KEEP = 'reading-log-checks';
+    let done = new Set();
+    try {
+      done = new Set(JSON.parse(localStorage.getItem(KEEP) ?? '[]'));
+    } catch { /* 저장을 막은 브라우저에서는 표시가 남지 않는다 */ }
+    const keep = () => {
+      try {
+        localStorage.setItem(KEEP, JSON.stringify([...done]));
+      } catch { /* 위와 같다 */ }
+    };
+    const groups = ['모두', ...new Set(TESTS.map((test) => test[0]))];
+    let group = '모두';
+    const draw = () => {
+      const shown = TESTS.map((test, i) => [i + 1, ...test]).filter((test) => (group === '모두' || test[1] === group) && (!at('issue').value || test[4] === Number(at('issue').value)));
+      const count = () => { at('count').textContent = `${shown.length}줄 가운데 ${shown.filter(([number]) => done.has(number)).length}줄을 했다.`; };
+      fillTable(at('tests'), [['', '번호', '이렇게 한다', '이렇게 되어야 한다', '이슈'], ...shown.map(([number, , action, result, issue]) => {
+        const cell = el('td');
+        const box = el('input', '', { type: 'checkbox', 'aria-label': `${number}번 했음` });
+        box.checked = done.has(number);
+        box.onchange = () => {
+          done[box.checked ? 'add' : 'delete'](number);
+          box.closest('tr').classList.toggle('done', box.checked);
+          keep();
+          count();
+        };
+        cell.append(box);
+        return [cell, String(number), action, result, String(issue)];
+      })]);
+      for (const box of at('tests').querySelectorAll('input:checked')) box.closest('tr').classList.add('done');
+      count();
+    };
+    at('issue').append(el('option', '모두', { value: '' }), ...[...new Set(TESTS.map((test) => test[3]))].sort((a, b) => a - b).map((n) => el('option', `${n}. ${ISSUES[n - 1].title}`, { value: n })));
+    at('issue').onchange = draw;
+    at('clear').onclick = () => {
+      done.clear();
+      keep();
+      draw();
+    };
+    choose(at('groups'), groups, (i) => {
+      group = groups[i];
+      draw();
+    });
+  </script>
+</body>
+</html>

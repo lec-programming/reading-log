@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쓰는 장면 · 독서 기록 설계</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>쓰는 장면</h1>
+  <p>장면을 고르고 한 걸음씩 넘겨 본다. 굵은 글이 지금 하는 일이고, 화면은 그때의 모습이다.</p>
+  <div class="pick" id="scenes"></div>
+  <p id="story"></p>
+  <div class="screen">
+    <iframe id="frame" title="이 걸음의 화면"></iframe>
+    <div>
+      <div class="steps">
+        <button type="button" id="back">이전</button>
+        <span id="where" aria-live="polite"></span>
+        <button type="button" id="forward">다음</button>
+      </div>
+      <ol id="steps"></ol>
+    </div>
+  </div>
+
+  <script src="docs.js"></script>
+  <script>
+    const SCENES = [
+      { name: '처음 열었다', story: '프로그램을 처음 연다. 무엇을 할지 몰라 닫아 버리지 않아야 한다.', steps: [
+        ['list.html?empty', '빈 목록이 나온다. 지금 읽는 책부터 넣어 보라고 적혀 있다. 책 넣기를 누른다.'],
+        ['edit.html?fill=4', '제목과 지은이만 적고 저장한다.'],
+        ['list.html?first', '“읽는 중”에 나온다. 아직 다 읽지 않아서 올해는 0권이다.'] ] },
+      { name: '책을 펴기 시작했다', story: '도서관에서 “노인과 바다”를 빌려 왔다. 네 권을 넣어 둔 뒤다.', steps: [
+        ['list.html?deleted=4', '올해 3권 읽었다. 책 넣기를 누른다.'],
+        ['edit.html', '빈 칸이 나온다.'],
+        ['edit.html?fill=4', '제목과 지은이만 적는다. 다 읽은 날은 비워 둔다. 저장을 누른다.'],
+        ['list.html', '“읽는 중”에 나온다. 올해 권수는 그대로 3이다.'] ] },
+      { name: '다 읽었다', story: '일주일 뒤에 다 읽었다. 별점과 느낌은 이때가 적기 가장 좋다.', steps: [
+        ['list.html', '목록에서 “노인과 바다”를 누른다.'],
+        ['book.html?id=4', '다 읽었습니다를 누른다.'],
+        ['edit.html?id=4&today', '다 읽은 날에 오늘이 채워져 있다. 별점을 고르고 한 줄을 적어 저장한다.'],
+        ['book.html?id=4&done', '고친 책이 바로 보인다. 목록으로를 누른다.'],
+        ['list.html?done', '“다 읽은 책” 맨 위로 옮겨 갔다. 올해 권수가 3에서 4가 됐다.'] ] },
+      { name: '뒤늦게 넣는다', story: '작년 겨울에 읽은 “1984”가 떠올랐다.', steps: [
+        ['list.html?deleted=1', '올해 3권이다. 책 넣기를 누른다.'],
+        ['edit.html?fill=1', '다 읽은 날을 2026년 12월 28일로 고르고 저장한다.'],
+        ['list.html', '맨 위가 아니라 제자리에 들어간다. 작년 책이라 올해 권수는 그대로 3이다.'] ] },
+      { name: '잘못 적었다', story: '한 줄 느낌을 고치고 싶다.', steps: [
+        ['book.html?id=5', '고치기를 누른다.'],
+        ['edit.html?id=5', '적어 둔 것이 채워져 있다. 고칠 것만 고친다.'],
+        ['edit.html?id=5', '저장을 누른다. 그만두기를 누르면 고친 것이 있을 때만 묻는다.'],
+        ['book.html?id=5', '목록이 아니라 이 책으로 돌아온다. 고친 것을 바로 확인한다.'] ] },
+      { name: '무슨 책이었더라', story: '친구가 재미있던 책을 묻는다.', steps: [
+        ['list.html', '별 다섯 개인 책을 훑는다. “어린 왕자”를 누른다.'],
+        ['book.html?id=3', '한 줄 느낌을 읽고 이야기해 준다.'] ] },
+      { name: '지운다', story: '넣지 말았어야 할 책을 넣었다.', steps: [
+        ['book.html?id=5', '지우기를 누른다.'],
+        ['book.html?id=5&ask', '무엇을 지우는지 보여 주며 묻는다. 지우기를 누른다.'],
+        ['list.html?deleted=5', '목록에서 사라졌다. 올해 읽은 책이라 3권에서 2권이 됐다.'] ] },
+    ];
+    const at = (id) => document.getElementById(id);
+    let scene = SCENES[0];
+    let step = 0;
+    const show = () => {
+      const [file] = scene.steps[step];
+      at('story').textContent = scene.story;
+      at('frame').src = `../design/${file}${file.includes('?') ? '&' : '?'}bare`;
+      at('where').textContent = `${step + 1} / ${scene.steps.length}`;
+      at('back').disabled = step === 0;
+      at('forward').disabled = step === scene.steps.length - 1;
+      at('steps').replaceChildren(...scene.steps.map(([, text], i) => el('li', text, i === step ? { 'aria-current': 'step' } : i > step ? { class: 'later' } : { class: 'quiet' })));
+    };
+    at('back').onclick = () => { step -= 1; show(); };
+    at('forward').onclick = () => { step += 1; show(); };
+    choose(at('scenes'), SCENES.map(({ name }) => name), (i) => {
+      scene = SCENES[i];
+      step = 0;
+      show();
+    }, 2);
+  </script>
+</body>
+</html>

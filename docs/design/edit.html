@@ -8,49 +8,107 @@
 </head>
 <body>
   <header><h1 id="heading">책 넣기</h1><a id="back" href="list.html">그만두기</a></header>
+  <div class="ask" id="ask" role="alertdialog" aria-labelledby="question" hidden>
+    <p id="question">적은 것을 두고 나갈까요? 저장하지 않은 것은 사라집니다.</p>
+    <div class="actions">
+      <a class="button danger" id="leave">나가기</a>
+      <button type="button" id="stay">계속 쓰기</button>
+    </div>
+  </div>
   <form id="form" novalidate>
     <label>제목 <input id="title" autocomplete="off" aria-describedby="titleError"></label>
     <p class="error" id="titleError" role="alert"></p>
     <label>지은이 <input id="author" autocomplete="off"></label>
-    <label>다 읽은 날 <span class="hint">읽는 중이면 비워 둡니다</span> <input id="finished" type="date" aria-describedby="dateError"></label>
-    <p class="error" id="dateError" role="alert"></p>
+    <label>다 읽은 날 <span class="hint">읽는 중이면 비워 둡니다</span> <input id="finished" type="date" aria-describedby="finishedError"></label>
+    <p class="error" id="finishedError" role="alert"></p>
     <fieldset>
       <legend>별점</legend>
       <div class="picks" id="picks"></div>
     </fieldset>
-    <label>한 줄 느낌 <input id="note" autocomplete="off"></label>
-    <p class="actions" style="margin: 1.2rem 0 0"><button class="main">저장</button></p>
+    <label><span class="row">한 줄 느낌 <span class="hint" id="length"></span></span> <input id="note" autocomplete="off"></label>
+    <p class="error" id="saveError" role="alert"></p>
+    <p class="actions"><button class="main">저장</button></p>
   </form>
-  <p class="mock">화면 모형입니다. 제목을 비우거나 5월 17일보다 뒤를 고르고 저장해 보세요.</p>
 
   <script src="sample.js"></script>
   <script>
     const at = (id) => document.getElementById(id);
+    const FIELDS = ['title', 'author', 'finished', 'note'];
+    const fill = (book) => {
+      for (const name of FIELDS) at(name).value = book[name];
+      for (const pick of document.getElementsByName('stars')) pick.checked = Number(pick.value) === book.stars;
+    };
+    const read = () => ({
+      ...Object.fromEntries(FIELDS.map((name) => [name, at(name).value])),
+      stars: Number(document.querySelector('[name=stars]:checked')?.value ?? 0),
+    });
+    const showLength = () => { at('length').textContent = `${at('note').value.length}/${LIMITS.note}`; };
+
+    const clear = make('button', '지움');
+    clear.type = 'button';
+    clear.onclick = () => fill({ ...read(), stars: 0 });
     at('picks').append(...[1, 2, 3, 4, 5].map((n) => {
-      const label = document.createElement('label');
-      const pick = document.createElement('input');
-      pick.type = 'radio';
-      pick.name = 'stars';
-      pick.value = n;
-      pick.checked = picked?.stars === n;
+      const label = make('label');
+      const pick = make('input');
+      Object.assign(pick, { type: 'radio', name: 'stars', value: n });
       label.append(pick, String(n));
       return label;
-    }));
+    }), clear);
+    for (const [name, limit] of Object.entries(LIMITS)) at(name).maxLength = limit;
+
     if (picked) {
+      fill(picked);
       at('heading').textContent = '책 고치기';
       at('back').href = `book.html?id=${picked.id}`;
-      for (const name of ['title', 'author', 'finished', 'note']) at(name).value = picked[name];
     }
+    // 여기까지가 처음 모습이다. 이것과 달라졌으면 나갈 때 묻는다.
+    const before = JSON.stringify(read());
+    const example = { title: '노인과 바다', author: '헤밍웨이', finished: '', stars: 0, note: '' };
+    if (query.has('today')) at('finished').value = TODAY;
+    if (query.has('leave')) fill(example);
+    const typed = BOOKS.find((book) => book.id === Number(query.get('fill')));
+    if (typed) fill(typed);
+    if (query.has('wrong')) fill({ ...example, title: '', finished: '2027-05-18' });
+    if (query.has('fail')) fill({ ...example, finished: TODAY, stars: 5, note: '잡은 고기보다 버틴 하루가 남는다' });
+    showLength();
+    at('note').oninput = showLength;
+
+    const check = () => {
+      const errors = checkBook(read());
+      for (const name of ['title', 'finished']) {
+        at(`${name}Error`).textContent = errors[name] ?? '';
+        at(name).setAttribute('aria-invalid', name in errors);
+      }
+      return Object.keys(errors);
+    };
+    const showFail = () => { at('saveError').textContent = '저장하지 못했습니다. 적은 것은 그대로 있으니 다른 곳에 옮겨 적어 두세요.'; };
     at('form').onsubmit = (event) => {
       event.preventDefault();
-      const noTitle = !at('title').value.trim();
-      const isFuture = at('finished').value > TODAY;
-      at('titleError').textContent = noTitle ? '제목을 적어 주세요' : '';
-      at('dateError').textContent = isFuture ? '아직 오지 않은 날입니다' : '';
-      if (noTitle) at('title').focus();
-      else if (isFuture) at('finished').focus();
-      else location.href = 'list.html?saved';
+      const [wrong] = check();
+      if (wrong) at(wrong).focus();
+      else if (query.has('fail')) showFail();
+      else location.href = !picked ? 'list.html?saved' : query.has('today') && picked.id === 4 ? 'book.html?id=4&done' : `book.html?id=${picked.id}&saved`;
     };
+    if (query.has('wrong')) check();
+    if (query.has('fail')) showFail();
+
+    const ask = (isOpen) => {
+      at('ask').hidden = !isOpen;
+      at(isOpen ? 'stay' : 'title').focus();
+    };
+    at('leave').href = at('back').href;
+    at('back').onclick = (event) => {
+      if (JSON.stringify(read()) === before) return;
+      event.preventDefault();
+      ask(true);
+    };
+    at('stay').onclick = () => ask(false);
+    if (query.has('leave')) at('ask').hidden = false;
+
+    views([
+      ['edit.html', '넣을 때'], ['edit.html?id=5', '고칠 때'], ['edit.html?id=4&today', '다 읽었을 때'], ['edit.html?wrong', '잘못 적었을 때'],
+      ['edit.html?fail', '저장하지 못했을 때'], ['edit.html?leave', '적다가 나갈 때'],
+    ], '화면 모형입니다. 제목을 비우거나 5월 17일보다 뒤를 고르고 저장해 보세요.');
   </script>
 </body>
 </html>

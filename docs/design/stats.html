@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>올해 돌아보기 · 독서 기록 화면 모형</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a href="list.html?extra">목록으로</a></header>
+  <h1>올해 돌아보기</h1>
+  <div class="row" style="align-items: center; margin-top: 0.8rem">
+    <a class="button" id="before">이전 해</a>
+    <b id="year"></b>
+    <a class="button" id="after">다음 해</a>
+  </div>
+  <p class="count"><b id="count"></b>권 읽었습니다</p>
+  <div class="bars" id="bars"></div>
+  <h2 id="bestTitle">별점이 가장 높은 책</h2>
+  <ul id="best"></ul>
+
+  <script src="sample.js"></script>
+  <script>
+    const at = (id) => document.getElementById(id);
+    const thisYear = Number(TODAY.slice(0, 4));
+    const year = Number(query.get('year') ?? thisYear);
+    const books = sortDone([...BOOKS, ...MORE]).filter((book) => book.finished.startsWith(year));
+    const months = Array.from({ length: 12 }, (_, i) => books.filter((book) => Number(book.finished.slice(5, 7)) === i + 1).length);
+    const most = Math.max(1, ...months);
+
+    at('year').textContent = `${year}년`;
+    at('count').textContent = books.length;
+    at('before').href = `stats.html?year=${year - 1}`;
+    if (year < thisYear) at('after').href = `stats.html?year=${year + 1}`;
+    else at('after').setAttribute('aria-disabled', 'true');
+    at('bars').append(...months.map((count, i) => {
+      const line = make('div');
+      const bar = make('i');
+      bar.style.width = `${(count / most) * 100}%`;
+      line.append(make('span', `${i + 1}월`), bar, make('span', `${count}권`, count ? '' : 'quiet'));
+      return line;
+    }));
+    // 같은 별점이면 최근에 읽은 책. books는 이미 최근 것부터 놓여 있다.
+    const best = books.filter((book) => book.stars).reduce((a, b) => (a && a.stars >= b.stars ? a : b), null);
+    at('bestTitle').hidden = !best;
+    if (best) {
+      const item = make('li');
+      const link = make('a');
+      link.href = `book.html?id=${best.id}`;
+      link.append(make('b', best.title), make('span', stars(best.stars), 'stars'), make('small', best.author), make('small', day(best.finished)));
+      item.append(link);
+      at('best').append(item);
+    }
+
+    views([['stats.html', '올해'], ['stats.html?year=2026', '많이 읽은 해'], ['stats.html?year=2024', '한 권도 없는 해']]);
+  </script>
+</body>
+</html>

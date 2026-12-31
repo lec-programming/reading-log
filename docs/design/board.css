@@ -1,0 +1,30 @@
+/* 모형을 모아 보는 쪽에서만 쓴다. 프로그램의 모양은 style.css에 있다. */
+* { box-sizing: border-box; }
+body { max-width: 72rem; margin: 0 auto; padding: 1.2rem 1.5rem 3rem; color: #1d2125; background: #fff; font: 16px/1.6 system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; word-break: keep-all; }
+a { color: #17694f; }
+h1 { margin: 0.8rem 0 0.2rem; font-size: 1.6rem; }
+h2 { margin: 2rem 0 0.6rem; font-size: 1.2rem; }
+p { margin: 0.4rem 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.45rem 0.8rem 0.45rem 0; border-bottom: 1px solid #e1e5e8; text-align: left; vertical-align: top; }
+th { color: #5d666e; font-size: 0.9rem; font-weight: 600; }
+
+/* 384 × 620 모형을 0.6배로 줄여 보여 준다. */
+.wall { display: grid; grid-template-columns: repeat(auto-fill, 14.4rem); gap: 1.4rem 1.2rem; }
+.wall a { display: block; color: inherit; text-decoration: none; }
+.wall span { display: block; margin-top: 0.3rem; }
+.wall a:hover span { text-decoration: underline; }
+.shot { height: 23.25rem; overflow: hidden; border: 1px solid #b9c0c6; border-radius: 0.5rem; }
+.shot iframe { width: 24rem; height: 38.75rem; border: 0; transform: scale(0.6); transform-origin: 0 0; pointer-events: none; }
+
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; }
+.plans h2 { font-size: 1.05rem; }
+.gray { display: flex; flex-direction: column; gap: 0.7rem; height: 21rem; padding: 1rem; border: 1px solid #b9c0c6; border-radius: 0.5rem; }
+.gray i { display: block; height: 1rem; border-radius: 0.15rem; background: #d5dade; }
+.gray .thin { height: 0.6rem; }
+.gray .big { height: 1.9rem; }
+.gray .dark { background: #8b949b; }
+.gray .split { display: flex; justify-content: space-between; }
+.w1 { width: 15%; } .w2 { width: 28%; } .w3 { width: 42%; } .w4 { width: 55%; } .w5 { width: 68%; }
+.covers { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; flex: 1; }
+.gray .covers i { height: auto; }

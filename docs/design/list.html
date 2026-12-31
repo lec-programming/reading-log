@@ -9,56 +9,69 @@
 <body>
   <header>
     <h1>독서 기록</h1>
-    <a class="button main" href="edit.html">책 넣기</a>
+    <a class="button main" id="add" href="edit.html">책 넣기</a>
   </header>
-  <p class="count">올해 <b id="count"></b>권 읽었습니다</p>
+  <p class="count" id="total">올해 <b id="count"></b>권 읽었습니다</p>
+  <label class="search" id="search" hidden>찾기 <input id="word" type="search" autocomplete="off" placeholder="제목이나 지은이"></label>
   <div id="books"></div>
-  <p class="mock" id="mock"></p>
+  <p class="links" id="links" hidden><a href="stats.html">올해 돌아보기</a><a href="backup.html">내보내기와 가져오기</a></p>
 
   <script src="sample.js"></script>
   <script>
-    const isEmpty = query.has('empty');
-    const books = isEmpty ? [] : BOOKS.filter((book) => book.id !== Number(query.get('deleted')));
-    const reading = books.filter((book) => !book.finished);
-    // 다 읽은 날이 가까운 것부터. 같은 날이면 나중에 넣은 것이 위로 온다.
-    const done = books.filter((book) => book.finished).sort((a, b) => b.finished.localeCompare(a.finished) || b.id - a.id);
+    const at = (id) => document.getElementById(id);
+    const isMany = query.has('many') || query.has('extra');
+    const books = query.has('empty') ? []
+      : query.has('first') ? [BOOKS[3]]
+      : query.has('reading') ? [BOOKS[3], PLAIN]
+      : query.has('long') ? [...BOOKS, ...LONG]
+      : isMany ? [...BOOKS, ...MORE]
+      : query.has('imported') ? [...BOOKS, ...MORE.slice(0, 3)]
+      : BOOKS.filter((book) => book.id !== Number(query.get('deleted')));
 
     const row = (book) => {
-      const item = document.createElement('li');
-      const link = document.createElement('a');
-      const [title, right, author, when] = ['b', 'span', 'small', 'small'].map((tag) => document.createElement(tag));
-      link.href = `book.html?id=${book.id}`;
-      title.textContent = book.title;
-      right.className = 'stars';
-      right.textContent = book.stars ? stars(book.stars) : '';
-      author.textContent = book.author;
-      when.textContent = book.finished ? day(book.finished) : '';
-      link.append(title, right, author, when);
+      const item = make('li');
+      const link = make('a');
+      link.href = `book.html?id=${book.id}${book.id === 4 && query.has('done') ? '&done' : ''}`;
+      const rating = make('span', book.stars ? stars(book.stars) : '', 'stars');
+      if (book.stars) {
+        rating.setAttribute('role', 'img');
+        rating.setAttribute('aria-label', `별점 5점 가운데 ${book.stars}점`);
+      }
+      link.append(make('b', book.title), rating, make('small', book.author), make('small', book.finished ? day(book.finished) : ''));
       item.append(link);
       return item;
     };
     const section = (name, list) => {
       if (!list.length) return [];
-      const heading = document.createElement('h2');
-      const rows = document.createElement('ul');
-      heading.textContent = name;
+      const rows = make('ul');
       rows.append(...list.map(row));
-      return [heading, rows];
+      return [make('h2', name), rows];
+    };
+    const draw = () => {
+      const word = at('word').value.trim();
+      const shown = books.filter((book) => `${book.title}\n${book.author}`.toLowerCase().includes(word.toLowerCase()));
+      const nothing = books.length ? `“${word}”가 들어간 책이 없습니다` : '아직 적은 책이 없습니다. 지금 읽는 책부터 넣어 보세요.';
+      at('books').replaceChildren(...section('읽는 중', sortReading(shown)), ...section('다 읽은 책', sortDone(shown)),
+        ...(shown.length ? [] : [make('p', nothing, 'quiet')]));
     };
 
-    document.getElementById('count').textContent = done.filter((book) => book.finished.startsWith(TODAY.slice(0, 4))).length;
-    document.getElementById('books').append(...section('읽는 중', reading), ...section('다 읽은 책', done));
-    if (!books.length) {
-      const empty = document.createElement('p');
-      empty.className = 'quiet';
-      empty.textContent = '아직 적은 책이 없습니다. 지금 읽는 책부터 넣어 보세요.';
-      document.getElementById('books').append(empty);
+    at('count').textContent = countInYear(books);
+    if (query.has('broken')) {
+      at('total').hidden = true;
+      at('add').removeAttribute('href');
+      at('add').setAttribute('aria-disabled', 'true');
+      at('books').append(make('p', '저장한 기록을 읽지 못했습니다. 기록은 지우지 않고 그대로 두었습니다.'));
+    } else {
+      at('word').value = query.get('word') ?? '';
+      at('search').hidden = at('links').hidden = !query.has('extra');
+      at('word').oninput = draw;
+      draw();
     }
 
-    const other = document.createElement('a');
-    other.href = isEmpty ? 'list.html' : 'list.html?empty';
-    other.textContent = isEmpty ? '책이 있을 때 보기' : '책이 없을 때 보기';
-    document.getElementById('mock').append(query.has('saved') ? '모형이라 실제로 저장하지는 않았습니다. ' : '화면 모형입니다. ', other);
+    views([
+      ['list.html', '보통'], ['list.html?empty', '책이 없을 때'], ['list.html?reading', '읽는 중만'], ['list.html?long', '긴 제목'],
+      ['list.html?many', '많을 때'], ['list.html?broken', '읽지 못했을 때'], ['list.html?extra', '여유 기능까지'],
+    ], query.has('saved') ? '모형이라 실제로 저장하지는 않았습니다.' : undefined);
   </script>
 </body>
 </html>
