@@ -1,0 +1,38 @@
+{
+  "name": "reading-log",
+  "version": "0.1.2",
+  "private": true,
+  "description": "읽은 책을 적어 두는 앱",
+  "author": "lec-programming",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "build": {
+    "appId": "org.lecprogramming.readinglog",
+    "productName": "Reading Log",
+    "artifactName": "${name}-${os}-${arch}.${ext}",
+    "files": [
+      "main.js",
+      "*.html",
+      "style.css",
+      "store.js",
+      "books.js",
+      "list.js",
+      "book.js",
+      "edit.js"
+    ],
+    "mac": {
+      "target": "zip",
+      "identity": "-"
+    },
+    "win": {
+      "target": "portable"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  }
+}

@@ -1,0 +1,28 @@
+# 릴리스를 내면 Windows와 Mac용으로 묶어 그 릴리스에 붙인다.
+name: release
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run dist
+      - name: 릴리스에 붙이기
+        shell: bash
+        run: gh release upload "$GITHUB_REF_NAME" $(ls dist/*.exe dist/*.zip 2>/dev/null) --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}

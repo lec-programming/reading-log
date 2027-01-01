@@ -1,0 +1,15 @@
+{
+  "name": "electron",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "features": {
+    // 화면이 없는 codespace에 가상 화면을 붙인다. 포트 6080에서 본다
+    "ghcr.io/devcontainers/features/desktop-lite:1": { "password": "noPassword" }
+  },
+  // 컨테이너 안에서는 Electron의 보호 기능이 켜지지 않는다. 묶은 앱에서는 그대로 켜진다
+  "containerEnv": { "ELECTRON_DISABLE_SANDBOX": "1" },
+  "forwardPorts": [6080],
+  "portsAttributes": { "6080": { "label": "가상 화면" } },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y libnss3 libgtk-3-0 libasound2 libgbm1 fonts-noto-cjk && npm install",
+  // 설치가 끝난 뒤에 화면을 연다
+  "waitFor": "postCreateCommand"
+}
