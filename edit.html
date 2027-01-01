@@ -10,7 +10,8 @@
 <body>
   <aside id="preview"></aside>
   <main>
-    <h1>책 넣기</h1>
+    <h1 id="heading">책 넣기</h1>
+    <p class="note" id="missing" hidden>그런 책이 없습니다. 지웠을 수 있습니다.</p>
     <form id="form" novalidate>
       <div class="wide">
         <label>제목 <input id="title" maxlength="100" autocomplete="off" autofocus aria-describedby="titleError"></label>
@@ -45,7 +46,7 @@
     <div class="ask" id="ask" role="alertdialog" aria-labelledby="question" hidden>
       <p id="question">적은 것을 두고 나갈까요? 저장하지 않은 것은 사라집니다.</p>
       <div class="actions">
-        <a class="button danger" id="leave" href="index.html">나가기</a>
+        <a class="button danger" id="leave">나가기</a>
         <button type="button" id="stay">계속 쓰기</button>
       </div>
     </div>

@@ -26,3 +26,9 @@ function addBook(log, book) {
   const added = { id: log.nextId, ...book };
   return { ...log, nextId: log.nextId + 1, books: [...log.books, added] };
 }
+
+function changeBook(log, id, changes) {
+  if (!log.books.some((book) => book.id === id)) throw new Error('없는 책');
+  const books = log.books.map((book) => (book.id === id ? { ...book, ...changes } : book));
+  return { ...log, books };
+}
