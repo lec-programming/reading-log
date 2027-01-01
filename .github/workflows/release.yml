@@ -23,6 +23,6 @@ jobs:
       - run: npm run dist
       - name: 릴리스에 붙이기
         shell: bash
-        run: gh release upload "$GITHUB_REF_NAME" $(ls dist/*.exe dist/*.zip 2>/dev/null) --clobber
+        run: gh release upload "$GITHUB_REF_NAME" $(ls dist/*.exe dist/*.dmg 2>/dev/null) --clobber
         env:
           GH_TOKEN: ${{ github.token }}
