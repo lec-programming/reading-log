@@ -1,5 +1,6 @@
 // 책을 살피고, 늘어놓고, 세고, 그린다. 저장은 모른다.
 const COVERS = ['#39434d', '#23527c', '#2b6558', '#8a5a0a', '#5b3f78', '#a93c29', '#8c2f4f'];
+const BROKEN = '저장한 기록을 읽지 못했습니다. 기록은 지우지 않고 그대로 두었습니다.';
 
 const at = (id) => document.getElementById(id);
 
