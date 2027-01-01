@@ -30,5 +30,6 @@ function drawShelf(name, list) {
   at('books').append(make('h2', name), shelf);
 }
 
+at('count').textContent = countInYear(books, today().slice(0, 4));
 drawShelf('읽는 중', sortReading(books));
 drawShelf('다 읽은 책', sortDone(books));
