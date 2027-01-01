@@ -11,17 +11,13 @@
   <p>장면을 고르고 한 걸음씩 넘겨 본다. 굵은 글이 지금 하는 일이고, 화면은 그때의 모습이다.</p>
   <div class="pick" id="scenes"></div>
   <p id="story"></p>
-  <div class="screen">
-    <iframe id="frame" title="이 걸음의 화면"></iframe>
-    <div>
-      <div class="steps">
-        <button type="button" id="back">이전</button>
-        <span id="where" aria-live="polite"></span>
-        <button type="button" id="forward">다음</button>
-      </div>
-      <ol id="steps"></ol>
-    </div>
+  <ol id="steps"></ol>
+  <div class="steps">
+    <button type="button" id="back">이전</button>
+    <span id="where" aria-live="polite"></span>
+    <button type="button" id="forward">다음</button>
   </div>
+  <iframe id="frame" title="이 걸음의 화면"></iframe>
 
   <script src="docs.js"></script>
   <script>
@@ -40,11 +36,11 @@
         ['book.html?id=4', '다 읽었습니다를 누른다.'],
         ['edit.html?id=4&today', '다 읽은 날에 오늘이 채워져 있다. 별점을 고르고 한 줄을 적어 저장한다.'],
         ['book.html?id=4&done', '고친 책이 바로 보인다. 목록으로를 누른다.'],
-        ['list.html?done', '“다 읽은 책” 맨 위로 옮겨 갔다. 올해 권수가 3에서 4가 됐다.'] ] },
+        ['list.html?done', '“다 읽은 책” 맨 앞으로 옮겨 갔다. 올해 권수가 3에서 4가 됐다.'] ] },
       { name: '뒤늦게 넣는다', story: '작년 겨울에 읽은 “1984”가 떠올랐다.', steps: [
         ['list.html?deleted=1', '올해 3권이다. 책 넣기를 누른다.'],
         ['edit.html?fill=1', '다 읽은 날을 2026년 12월 28일로 고르고 저장한다.'],
-        ['list.html', '맨 위가 아니라 제자리에 들어간다. 작년 책이라 올해 권수는 그대로 3이다.'] ] },
+        ['list.html', '맨 앞이 아니라 제자리에 꽂힌다. 작년 책이라 올해 권수는 그대로 3이다.'] ] },
       { name: '잘못 적었다', story: '지은이를 잘못 적은 것을 보았다.', steps: [
         ['book.html?id=5', '고치기를 누른다.'],
         ['edit.html?id=5', '적어 둔 것이 채워져 있다. 고칠 것만 고친다.'],

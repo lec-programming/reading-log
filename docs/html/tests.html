@@ -11,13 +11,20 @@
   <p>이슈를 하나 끝낼 때마다 그 이슈를 골라서 해 본다. 다 만든 뒤에는 기록을 비우고 “꼭 만들 것”부터 끝까지 차례대로 다시 해 본다. “예시 책으로”는 이슈 4에서 예시 책을 빼기 전까지만 한다.</p>
   <div class="pick" id="groups"></div>
   <p>
-    <label>이슈 <select id="issue" style="font: inherit"></select></label>
+    <label>이슈 <select id="issue" style="max-width: 100%; font: inherit"></select></label>
   </p>
   <p><b id="count" aria-live="polite"></b> <span class="quiet">표시는 이 브라우저에만 남는다.</span> <button type="button" id="clear" style="font: inherit">표시 모두 지우기</button></p>
   <div class="table"><table class="checks" id="tests"></table></div>
 
+  <h2>개발자 도구를 여는 법</h2>
+  <p>앱에서 <code>Ctrl+Shift+I</code>(Mac은 <code>Cmd+Option+I</code>)를 누르면 개발자 도구가 열린다. <b>콘솔</b> 탭에 적는다. <code>Ctrl+R</code>(Mac은 <code>Cmd+R</code>)을 누르면 화면을 새로 고친다.</p>
+
+  <h2>없는 번호로 여는 법</h2>
+  <p>콘솔에서 다음을 실행한다.</p>
+  <pre>location.href = 'book.html?id=999';</pre>
+
   <h2>기록을 비우는 법</h2>
-  <p>개발자 도구의 콘솔에서 다음을 실행하고 새로 고친다. 진짜로 쓰는 기록이 있으면 하지 않는다.</p>
+  <p>콘솔에서 다음을 실행하고 새로 고친다. 진짜로 쓰는 기록이 있으면 하지 않는다.</p>
   <pre>localStorage.removeItem('reading-log');</pre>
 
   <h2>저장을 막는 법</h2>
