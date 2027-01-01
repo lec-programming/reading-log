@@ -8,6 +8,12 @@
 
 고급프로그래밍(SIT1001) 개인 프로젝트의 샘플입니다. 문서와 프로그램을 어느 정도로 만들면 되는지 보여 줍니다.
 
+## 1분 영상
+
+[![책 표지에 물음표가 그려진 영상의 첫 장면](docs/video.jpg)](https://github.com/lec-programming/reading-log/releases/download/v1.0.2/reading-log-1min.mp4)
+
+누르면 영상 파일을 받습니다. 무엇을 몇 초씩 담았는지는 [video.md](docs/text/video.md)에 있습니다.
+
 ## 받아서 켜기
 
 [Releases](https://github.com/lec-programming/reading-log/releases/latest)의 Assets에서 내 컴퓨터에 맞는 파일을 받습니다.
