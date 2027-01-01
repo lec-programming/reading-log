@@ -7,14 +7,16 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
+  <aside>
     <h1>독서 기록</h1>
+    <p class="links" id="links" hidden><a href="stats.html">올해 돌아보기</a><a href="backup.html">내보내기와 가져오기</a></p>
+    <p class="count" id="total"><span>올해</span> <b id="count"></b>권 <span>읽었습니다</span></p>
     <a class="button main" id="add" href="edit.html">책 넣기</a>
-  </header>
-  <p class="count" id="total">올해 <b id="count"></b>권 읽었습니다</p>
-  <label class="search" id="search" hidden>찾기 <input id="word" type="search" autocomplete="off" placeholder="제목이나 지은이"></label>
-  <div id="books"></div>
-  <p class="links" id="links" hidden><a href="stats.html">올해 돌아보기</a><a href="backup.html">내보내기와 가져오기</a></p>
+  </aside>
+  <main>
+    <label class="search" id="search" hidden>찾기 <input id="word" type="search" autocomplete="off" placeholder="제목이나 지은이"></label>
+    <div id="books"></div>
+  </main>
 
   <script src="sample.js"></script>
   <script>
@@ -28,31 +30,18 @@
       : query.has('imported') ? [...BOOKS, ...MORE.slice(0, 3)]
       : BOOKS.filter((book) => book.id !== Number(query.get('deleted')));
 
-    const row = (book) => {
-      const item = make('li');
-      const link = make('a');
-      link.href = `book.html?id=${book.id}${book.id === 4 && query.has('done') ? '&done' : ''}`;
-      const rating = make('span', book.stars ? stars(book.stars) : '', 'stars');
-      if (book.stars) {
-        rating.setAttribute('role', 'img');
-        rating.setAttribute('aria-label', `별점 5점 가운데 ${book.stars}점`);
-      }
-      link.append(make('b', book.title), rating, make('small', book.author), make('small', book.finished ? day(book.finished) : ''));
-      item.append(link);
-      return item;
-    };
     const section = (name, list) => {
       if (!list.length) return [];
-      const rows = make('ul');
-      rows.append(...list.map(row));
-      return [make('h2', name), rows];
+      const shelf = make('ul', '', 'shelf');
+      shelf.append(...list.map((book) => makeBook(book, `book.html?id=${book.id}${book.id === 4 && query.has('done') ? '&done' : ''}`)));
+      return [make('h2', name), shelf];
     };
     const draw = () => {
       const word = at('word').value.trim();
       const shown = books.filter((book) => `${book.title}\n${book.author}`.toLowerCase().includes(word.toLowerCase()));
       const nothing = books.length ? `“${word}”에 맞는 책이 없습니다` : '아직 적은 책이 없습니다. 지금 읽는 책부터 넣어 보세요.';
       at('books').replaceChildren(...section('읽는 중', sortReading(shown)), ...section('다 읽은 책', sortDone(shown)),
-        ...(shown.length ? [] : [make('p', nothing, 'quiet')]));
+        ...(shown.length ? [] : [make('p', nothing, 'note')]));
     };
 
     at('count').textContent = countInYear(books);
@@ -60,7 +49,7 @@
       at('total').hidden = true;
       at('add').removeAttribute('href');
       at('add').setAttribute('aria-disabled', 'true');
-      at('books').append(make('p', '저장한 기록을 읽지 못했습니다. 기록은 지우지 않고 그대로 두었습니다.'));
+      at('books').append(make('p', '저장한 기록을 읽지 못했습니다. 기록은 지우지 않고 그대로 두었습니다.', 'note'));
     } else {
       at('word').value = query.get('word') ?? '';
       at('search').hidden = at('links').hidden = !query.has('extra');

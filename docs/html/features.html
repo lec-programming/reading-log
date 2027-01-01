@@ -27,8 +27,6 @@
       const part = el('section');
       const issues = ISSUES.filter((issue) => issue.features.includes(feature.id));
       const tests = TESTS.map((test, i) => [i + 1, test[3]]).filter(([, issue]) => issues.some(({ number }) => number === issue)).map(([n]) => n);
-      const body = el('div', '', { class: 'screen' });
-      const text = el('div');
       const list = el('ul');
       list.append(...feature.done.map((line) => el('li', line)));
       const where = el('p');
@@ -37,9 +35,8 @@
       work.append('이슈: ', ...issues.flatMap(({ number }, i) => [i ? ', ' : '', el('a', `${number}번`, { href: `schedule.html#${number}` })]));
       const check = el('p');
       check.append('확인: ', el('a', `확인표 ${tests.join(', ')}번`, { href: 'tests.html' }));
-      text.append(el('p', feature.what), el('h3', '이렇게 되면 끝'), list, where, work, check);
-      body.append(el('iframe', '', { class: 'short', src: `../design/${feature.mock}${feature.mock.includes('?') ? '&' : '?'}bare`, title: `${feature.name} 모형`, loading: 'lazy' }), text);
-      part.append(el('h2', `${feature.id}. ${feature.name}${feature.isExtra ? ' (여유)' : ''}`, { id: feature.id }), body);
+      const frame = el('iframe', '', { src: `../design/${feature.mock}${feature.mock.includes('?') ? '&' : '?'}bare`, title: `${feature.name} 모형`, loading: 'lazy' });
+      part.append(el('h2', `${feature.id}. ${feature.name}${feature.isExtra ? ' (여유)' : ''}`, { id: feature.id }), el('p', feature.what), el('h3', '이렇게 되면 끝'), list, where, work, check, frame);
       return part;
     }));
   </script>

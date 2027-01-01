@@ -8,37 +8,40 @@
 </head>
 <body>
   <h1>생김새</h1>
-  <p>꾸미려고 정한 것이 아니다. 화면마다 다시 고민하지 않으려고 정했다.</p>
+  <p>서점의 책장처럼 보이게 한다. 짙은 초록 한 가지를 바탕으로 쓰고, 여러 색은 책 표지에만 쓴다. 정해 두면 화면마다 다시 고민하지 않는다.</p>
 
   <h2>부품</h2>
-  <div class="screen">
-    <iframe src="../design/parts.html" title="부품 모형"></iframe>
-    <div>
-      <h3>지키는 것</h3>
-      <ul>
-        <li>화면 하나에 채운 단추는 하나다. 가장 자주 누를 것에 쓴다.</li>
-        <li>붉은색은 되돌릴 수 없는 일과 틀린 것에만 쓴다.</li>
-        <li>색으로만 알리지 않는다. 틀린 칸에는 글이 함께 나온다.</li>
-        <li>그림자, 움직이는 효과, 그림 글자를 쓰지 않는다.</li>
-        <li>새 모양이 필요하면 여기에 먼저 더한다.</li>
-      </ul>
-    </div>
-  </div>
+  <iframe src="../design/parts.html" title="부품 모형"></iframe>
+  <h3>지키는 것</h3>
+  <ul>
+    <li>화면 하나에 채운 단추는 하나다. 가장 자주 누를 것에 쓴다.</li>
+    <li>붉은색은 되돌릴 수 없는 일과 틀린 것에만 쓴다.</li>
+    <li>색으로만 알리지 않는다. 틀린 칸에는 글이 함께 나온다.</li>
+    <li>그림자는 책 표지에만 쓴다. 움직이는 것은 마우스를 올린 표지 하나뿐이다.</li>
+    <li>그림 글자와 그림 파일을 쓰지 않는다.</li>
+    <li>새 모양이 필요하면 여기에 먼저 더한다.</li>
+  </ul>
 
   <h2>색</h2>
-  <p>흰 바탕과의 밝기 차이가 4.5배를 넘어야 작은 글자도 읽힌다.</p>
+  <p>글자와 바탕의 밝기 차이가 4.5배를 넘어야 작은 글자도 읽힌다.</p>
   <div class="table"><table id="colors"></table></div>
+
+  <h3>표지의 색</h3>
+  <p>일곱 가지다. 번호를 7로 나눈 나머지로 고른다. 위의 흰 글자가 모두 읽혀야 한다.</p>
+  <div class="table"><table id="covers"></table></div>
 
   <h2>크기와 간격</h2>
   <div class="table"><table>
     <tr><th>자리</th><th>크기</th><th>까닭</th></tr>
-    <tr><td>올해 권수</td><td><code>1.9rem</code>, 굵게</td><td>화면에서 가장 크다</td></tr>
-    <tr><td>화면 제목</td><td><code>1.25rem</code>, 굵게</td><td></td></tr>
-    <tr><td>본문, 적는 칸</td><td><code>1rem</code></td><td>16px보다 작으면 휴대폰에서 칸을 누를 때 화면이 커진다</td></tr>
-    <tr><td>지은이, 날짜</td><td><code>0.88rem</code></td><td>제목보다 뒤로 물러난다</td></tr>
-    <tr><td>화면 폭</td><td><code>27rem</code>까지</td><td>넓은 창에서도 제목과 날짜가 멀어지지 않는다</td></tr>
+    <tr><td>올해 권수</td><td><code>6.6rem</code>, 굵게</td><td>멀리서도 보인다. 화면에서 가장 크다</td></tr>
+    <tr><td>화면 제목</td><td><code>1.75rem</code>, 굵게</td><td></td></tr>
+    <tr><td>본문, 적는 칸</td><td><code>15px</code></td><td>다른 앱의 글자와 비슷한 크기다</td></tr>
+    <tr><td>표지의 지은이, 날짜</td><td><code>0.8rem</code>에서 <code>0.84rem</code></td><td>제목보다 뒤로 물러난다</td></tr>
+    <tr><td>왼쪽 칸</td><td><code>250px</code></td><td>창의 사분의 일. 세 자리 수도 들어간다</td></tr>
+    <tr><td>표지</td><td>폭 <code>118px</code>부터, 가로와 세로는 2 대 3</td><td>처음 크기의 창에서 한 줄에 다섯 권이 꽂힌다</td></tr>
+    <tr><td>누르는 것</td><td>높이 <code>42px</code>, 둥글기 <code>10px</code></td><td>단추와 적는 칸의 높이가 같다</td></tr>
   </table></div>
-  <p>크기를 <code>rem</code>으로 적는다. 브라우저에서 글자를 키우면 모두 함께 커진다.</p>
+  <p><code>Ctrl</code>과 <code>+</code>를 누르면 화면이 통째로 커진다. 두 배로 키우면 창이 좁아진 것과 같으므로, 작은 창에서 괜찮으면 여기서도 괜찮다.</p>
 
   <h2>말</h2>
   <div class="table"><table>
@@ -59,22 +62,32 @@
   </ul>
 
   <script src="docs.js"></script>
+  <script src="../design/sample.js"></script>
   <script>
     const light = (color) => {
       const [r, g, b] = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
       return 0.2126 * r + 0.7152 * g + 0.0722 * b;
     };
     const COLORS = [
-      ['#1d2125', '글자', '제목, 본문'], ['#5d666e', '흐린 글자', '지은이, 날짜, “적지 않음”'], ['#17694f', '으뜸', '책 넣기와 저장, 지금 있는 곳의 테두리'],
-      ['#b3261e', '조심', '지우기, 틀린 까닭'], ['#9a6700', '별', '별점에만'], ['#b9c0c6', '선', '단추와 칸의 테두리. 글자에는 쓰지 않는다'],
+      ['#1b2420', '글자', '제목, 본문'], ['#5d6963', '흐린 글자', '날짜, 묶음의 제목, “적지 않음”'], ['#134e3a', '으뜸', '왼쪽 칸, 저장, 지금 있는 곳의 테두리'],
+      ['#b3261e', '조심', '지우기, 틀린 까닭'], ['#8f5f00', '별', '별점에만'], ['#aab4ae', '선', '단추와 칸의 테두리. 글자에는 쓰지 않는다'],
     ];
-    fillTable(document.getElementById('colors'), [['색', '이름', '값', '흰 바탕과의 차이', '쓰는 곳'], ...COLORS.map(([color, name, use]) => {
+    const PAPER = '#f5f6f4';
+    const apart = (a, b) => {
+      const [low, high] = [light(a), light(b)].sort((x, y) => x - y);
+      return `${((high + 0.05) / (low + 0.05)).toFixed(1)}배`;
+    };
+    const chip = (color) => {
       const cell = el('td');
-      const chip = el('span', '', { class: 'color' });
-      chip.style.background = color;
-      cell.append(chip);
-      return [cell, name, color, `${(1.05 / (light(color) + 0.05)).toFixed(1)}배`, use];
-    })]);
+      const box = el('span', '', { class: 'color' });
+      box.style.background = color;
+      cell.append(box);
+      return cell;
+    };
+    fillTable(document.getElementById('colors'), [['색', '이름', '값', '바탕과의 차이', '쓰는 곳'], [chip(PAPER), '바탕', PAPER, '', '오른쪽 칸'],
+      ...COLORS.map(([color, name, use]) => [chip(color), name, color, apart(color, PAPER), use])]);
+    fillTable(document.getElementById('covers'), [['색', '나머지', '값', '흰 글자와의 차이', '이 색을 받는 책'],
+      ...COVERS.map((color, i) => [chip(color), String(i), color, apart(color, '#ffffff'), BOOKS.find((book) => book.id % COVERS.length === i)?.title ?? '']) ]);
   </script>
 </body>
 </html>

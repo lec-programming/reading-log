@@ -1,6 +1,7 @@
 // 화면 모형이 함께 쓰는 예시와 규칙. 오늘은 2027년 5월 17일이라고 친다.
 const TODAY = '2027-05-17';
 const LIMITS = { title: 100, author: 50, note: 200 };
+const COVERS = ['#39434d', '#23527c', '#2b6558', '#8a5a0a', '#5b3f78', '#a93c29', '#8c2f4f'];
 
 // 보통 때 보이는 다섯 권. 올해 읽은 책은 세 권이다.
 const BOOKS = [
@@ -43,7 +44,7 @@ const day = (date) => {
   const [year, month, dayOfMonth] = date.split('-').map(Number);
   return (date.slice(0, 4) === TODAY.slice(0, 4) ? '' : `${year}년 `) + `${month}월 ${dayOfMonth}일`;
 };
-// 다 읽은 날이 가까운 것부터. 같은 날이면 나중에 넣은 것이 위로 온다.
+// 다 읽은 날이 가까운 것부터. 같은 날이면 나중에 넣은 것이 앞에 온다.
 const sortDone = (books) => books.filter((book) => book.finished).sort((a, b) => b.finished.localeCompare(a.finished) || b.id - a.id);
 const sortReading = (books) => books.filter((book) => !book.finished).sort((a, b) => b.id - a.id);
 const countInYear = (books, year = TODAY.slice(0, 4)) => books.filter((book) => book.finished.startsWith(year)).length;
@@ -59,6 +60,31 @@ const make = (tag, text = '', className = '') => {
   element.textContent = text;
   if (className) element.className = className;
   return element;
+};
+const rated = (book, className = '') => {
+  const rating = make('span', stars(book.stars), className);
+  rating.setAttribute('role', 'img');
+  rating.setAttribute('aria-label', `별점 5점 가운데 ${book.stars}점`);
+  return rating;
+};
+// 표지 한 장. 번호가 같으면 색도 같다. 제목이 길면 글자를 줄이고, 그래도 넘치면 표지가 길어진다.
+const makeCover = (book) => {
+  const cover = make('div', '', `cover${book.title.length > 18 ? ' is-long' : ''}`);
+  cover.style.setProperty('--cover', COVERS[book.id % COVERS.length]);
+  cover.append(make('b', book.title), make('small', book.author));
+  return cover;
+};
+// 책장에 꽂힌 한 권. 표지 아래에 별점과 다 읽은 날을 적는다.
+const makeBook = (book, href) => {
+  const item = make('li');
+  const link = make('a');
+  const under = make('p');
+  link.href = href;
+  if (book.stars) under.append(rated(book, 'stars'));
+  if (book.finished) under.append(day(book.finished));
+  link.append(makeCover(book), under);
+  item.append(link);
+  return item;
 };
 // 모형 맨 아래에 다른 모습으로 가는 길을 그린다. 프로그램에는 없는 것이다.
 const views = (list, note = '화면 모형입니다.') => {

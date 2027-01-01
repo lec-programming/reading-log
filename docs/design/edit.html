@@ -7,29 +7,40 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header><h1 id="heading">책 넣기</h1><a id="back" href="list.html">그만두기</a></header>
-  <div class="ask" id="ask" role="alertdialog" aria-labelledby="question" hidden>
-    <p id="question">적은 것을 두고 나갈까요? 저장하지 않은 것은 사라집니다.</p>
-    <div class="actions">
-      <a class="button danger" id="leave">나가기</a>
-      <button type="button" id="stay">계속 쓰기</button>
+  <aside id="preview"></aside>
+  <main>
+    <h1 id="heading">책 넣기</h1>
+    <p class="note" id="missing" hidden>그런 책이 없습니다. 지웠을 수 있습니다.</p>
+    <form id="form" novalidate>
+      <div class="wide">
+        <label>제목 <input id="title" autocomplete="off" aria-describedby="titleError"></label>
+        <p class="error" id="titleError" role="alert"></p>
+      </div>
+      <div>
+        <label>지은이 <input id="author" autocomplete="off"></label>
+      </div>
+      <div>
+        <label>다 읽은 날 <span class="hint">읽는 중이면 비워 둡니다</span> <input id="finished" type="date" aria-describedby="finishedError"></label>
+        <p class="error" id="finishedError" role="alert"></p>
+      </div>
+      <fieldset class="wide">
+        <legend>별점</legend>
+        <div class="picks" id="picks"></div>
+      </fieldset>
+      <div class="wide">
+        <label><span class="row">한 줄 느낌 <span class="hint" id="length"></span></span> <input id="note" autocomplete="off"></label>
+      </div>
+      <p class="error wide" id="saveError" role="alert"></p>
+      <p class="actions wide"><button class="main">저장</button><a class="button" id="back" href="list.html">그만두기</a></p>
+    </form>
+    <div class="ask" id="ask" role="alertdialog" aria-labelledby="question" hidden>
+      <p id="question">적은 것을 두고 나갈까요? 저장하지 않은 것은 사라집니다.</p>
+      <div class="actions">
+        <a class="button danger" id="leave">나가기</a>
+        <button type="button" id="stay">계속 쓰기</button>
+      </div>
     </div>
-  </div>
-  <p id="missing" hidden>그런 책이 없습니다. 지웠을 수 있습니다.</p>
-  <form id="form" novalidate>
-    <label>제목 <input id="title" autocomplete="off" aria-describedby="titleError"></label>
-    <p class="error" id="titleError" role="alert"></p>
-    <label>지은이 <input id="author" autocomplete="off"></label>
-    <label>다 읽은 날 <span class="hint">읽는 중이면 비워 둡니다</span> <input id="finished" type="date" aria-describedby="finishedError"></label>
-    <p class="error" id="finishedError" role="alert"></p>
-    <fieldset>
-      <legend>별점</legend>
-      <div class="picks" id="picks"></div>
-    </fieldset>
-    <label><span class="row">한 줄 느낌 <span class="hint" id="length"></span></span> <input id="note" autocomplete="off"></label>
-    <p class="error" id="saveError" role="alert"></p>
-    <p class="actions"><button class="main">저장</button></p>
-  </form>
+  </main>
 
   <script src="sample.js"></script>
   <script>
@@ -43,7 +54,13 @@
       ...Object.fromEntries(FIELDS.map((name) => [name, at(name).value])),
       stars: Number(document.querySelector('[name=stars]:checked')?.value ?? 0),
     });
-    const showLength = () => { at('length').textContent = `${at('note').value.length}/${LIMITS.note}`; };
+    // 적는 대로 글자 수와 왼쪽의 표지가 바뀐다. 새 책은 다음 번호인 6번의 색이다.
+    const showTyped = () => {
+      at('length').textContent = `${at('note').value.length}/${LIMITS.note}`;
+      const cover = makeCover({ ...read(), id: picked?.id ?? 6 });
+      cover.setAttribute('aria-hidden', 'true');
+      at('preview').replaceChildren(cover);
+    };
 
     const clear = make('button', '지움');
     clear.type = 'button';
@@ -52,7 +69,8 @@
       const label = make('label');
       const pick = make('input');
       Object.assign(pick, { type: 'radio', name: 'stars', value: n });
-      label.append(pick, String(n));
+      pick.setAttribute('aria-label', `${n}점`);
+      label.append(pick);
       return label;
     }), clear);
     for (const [name, limit] of Object.entries(LIMITS)) at(name).maxLength = limit;
@@ -71,8 +89,8 @@
     if (typed) fill(typed);
     if (query.has('wrong')) fill({ ...example, title: '', finished: '2027-05-18' });
     if (query.has('fail')) fill({ ...example, finished: TODAY, stars: 5, note: '잡은 고기보다 버틴 하루가 남는다' });
-    showLength();
-    at('note').oninput = showLength;
+    showTyped();
+    at('form').oninput = showTyped;
 
     const check = () => {
       const errors = checkBook(read(), at('finished'));
@@ -111,7 +129,9 @@
       at('form').hidden = true;
       at('missing').hidden = false;
       at('heading').hidden = true;
-      at('back').textContent = '목록으로';
+      const back = make('a', '목록으로', 'back');
+      back.href = 'list.html';
+      at('preview').replaceChildren(back);
     }
 
     views([

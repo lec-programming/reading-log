@@ -35,6 +35,7 @@
     <tr><td>번호 <code>id</code>를 둔다</td><td>같은 책을 두 번 읽으면 제목도 지은이도 같다. 무엇을 지울지 번호로 가린다</td></tr>
     <tr><td>“읽는 중”을 저장하지 않는다</td><td>다 읽은 날이 비었는지 보면 안다. 두 군데에 적으면 어긋날 수 있다</td></tr>
     <tr><td>올해 권수를 저장하지 않는다</td><td>그때그때 센다. 저장해 두면 해가 바뀔 때 틀린다</td></tr>
+    <tr><td>표지의 색을 저장하지 않는다</td><td>번호를 7로 나눈 나머지로 고른다. 번호가 바뀌지 않으니 색도 바뀌지 않는다</td></tr>
     <tr><td>날짜를 <code>2027-05-12</code> 모양으로 적는다</td><td>글자 순서가 곧 날짜 순서라 그대로 견줄 수 있다</td></tr>
     <tr><td>비운 칸도 이름은 남긴다</td><td>칸이 있는지 없는지를 따로 살피지 않아도 된다</td></tr>
   </table></div>
@@ -66,13 +67,13 @@
   </div>
 
   <h2>어디에 저장하나</h2>
-  <p>브라우저의 <code>localStorage</code>에 <code>reading-log</code>라는 이름으로 넣는다.</p>
+  <p>Electron 앱 안의 <code>localStorage</code>에 <code>reading-log</code>라는 이름으로 넣는다. 앱의 자료 폴더에 남는다. Windows는 <code>%APPDATA%</code>, Mac은 <code>~/Library/Application Support</code> 안에 있다.</p>
   <div class="table"><table>
     <tr><th>물음</th><th>답</th></tr>
     <tr><td>얼마나 들어가나</td><td>보통 5MB까지다. 책 하나를 1KB로 넉넉히 잡아도 천 권이면 1MB다</td></tr>
-    <tr><td>껐다 켜도 남나</td><td>남는다. 비밀 창에서 넣은 것은 창을 닫으면 사라진다</td></tr>
-    <tr><td>휴대폰에서도 보이나</td><td>안 보인다. 브라우저와 컴퓨터마다 따로다</td></tr>
-    <tr><td>언제 사라지나</td><td>브라우저의 사이트 데이터를 지우면 함께 사라진다. 그래서 내보내기를 “여유가 되면”에 두었다</td></tr>
+    <tr><td>껐다 켜도 남나</td><td>남는다. 앱 파일을 지우거나 새 판으로 바꿔도 남는다</td></tr>
+    <tr><td>다른 컴퓨터에서도 보이나</td><td>안 보인다. 컴퓨터마다 따로다</td></tr>
+    <tr><td>언제 사라지나</td><td>앱의 자료 폴더를 지우면 사라진다. 그래서 내보내기를 “여유가 되면”에 두었다</td></tr>
     <tr><td>남이 볼 수 있나</td><td>같은 컴퓨터를 쓰는 사람은 볼 수 있다. 숨겨야 하는 것은 적지 않는다</td></tr>
   </table></div>
 
@@ -90,6 +91,7 @@
         ['자리', book.finished ? '다 읽은 책' : '읽는 중'],
         ['날짜', book.finished ? day(book.finished) : '없음'],
         ['별점', book.stars ? stars(book.stars) : '적지 않음'],
+        ['표지의 색', `${COVERS[book.id % COVERS.length]} (${book.id}번)`],
         ['올해 권수', isThisYear ? '센다' : `세지 않는다. ${book.finished ? '작년에 읽었다' : '아직 읽는 중이다'}`],
       ];
       at('shown').replaceChildren(...rows.flatMap(([name, value]) => [el('dt', name), el('dd', value)]));
@@ -102,7 +104,7 @@
       ['“모모”를 넣는다', '2번을 받았다. 다음 번호는 3이다.', (log) => addBook(log, { title: '모모', ...blank })],
       ['“1984”를 다 읽었다', '1번 책의 다 읽은 날이 채워졌다. “읽는 중”이라는 표시를 따로 고칠 일이 없다.', (log) => changeBook(log, 1, { finished: TODAY, stars: 5 })],
       ['“모모”를 지운다', '2번이 사라졌다. 다음 번호는 그대로 3이다.', (log) => removeBook(log, 2)],
-      ['“데미안”을 넣는다', '2번이 아니라 3번을 받는다. 예전에 2번을 가리키던 주소를 열어도 다른 책이 나오지 않는다.', (log) => addBook(log, { title: '데미안', ...blank })],
+      ['“데미안”을 넣는다', '2번이 아니라 3번을 받는다. 번호로 정하는 표지의 색도 그대로다.', (log) => addBook(log, { title: '데미안', ...blank })],
     ];
     let step = 0;
     const show = () => {

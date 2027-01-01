@@ -6,32 +6,39 @@
 <title>부품 · 독서 기록 화면 모형</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="parts">
   <h1>부품</h1>
   <p class="quiet">화면은 모두 이것들로만 만든다.</p>
 
+  <h2>책 표지</h2>
+  <ul class="shelf" id="covers"></ul>
+  <p class="hint">그림을 불러오지 않고 제목과 색으로 그린다. 색은 책의 번호로 정해서, 같은 책은 언제나 같은 색이다. 별점이 없으면 자리를 비워 둔다.</p>
+
+  <h2>왼쪽 칸의 권수</h2>
+  <aside style="max-width: 250px; padding: 20px 28px; border-radius: 12px"><p class="count"><span>올해</span> <b>3</b>권 <span>읽었습니다</span></p></aside>
+
   <h2>단추</h2>
-  <div class="actions" style="margin: 0.4rem 0"><button class="main">저장</button><button>고치기</button><button class="danger">지우기</button></div>
+  <div class="actions" style="margin: 0"><button class="main">저장</button><button>고치기</button><button class="danger">지우기</button></div>
   <p class="hint">한 화면에 채운 단추는 하나만 둔다. 붉은 단추는 되돌릴 수 없는 일에만 쓴다.</p>
 
-  <h2>올해 권수</h2>
-  <p class="count" style="margin: 0">올해 <b>3</b>권 읽었습니다</p>
-
-  <h2>책 한 줄</h2>
-  <ul>
-    <li><a href="book.html?id=5"><b>동백꽃</b><span class="stars">★★★★☆</span><small>김유정</small><small>5월 12일</small></a></li>
-    <li><a href="book.html?id=4"><b>노인과 바다</b><span></span><small>헤밍웨이</small><small></small></a></li>
-  </ul>
-  <p class="hint">줄 어디를 눌러도 열린다. 별점이 없으면 자리를 비워 둔다.</p>
-
   <h2>적는 칸</h2>
-  <label style="margin: 0">제목 <input value="동백꽃"></label>
-  <label>제목 <input aria-invalid="true"></label>
-  <p class="error">제목을 적어 주세요</p>
+  <form style="margin: 0">
+    <div><label>제목 <input value="동백꽃"></label></div>
+    <div><label>제목 <input aria-invalid="true"></label><p class="error">제목을 적어 주세요</p></div>
+  </form>
   <p class="hint">칸의 이름은 늘 칸 위에 있다. 까닭은 그 칸 바로 아래에 나온다.</p>
 
   <h2>묻는 상자</h2>
-  <div class="ask" style="margin: 0.4rem 0"><p>“동백꽃”의 기록을 지울까요? 되돌릴 수 없습니다.</p><div class="actions"><button class="danger">지우기</button><button>그만두기</button></div></div>
+  <div class="ask" style="margin: 0"><p>“동백꽃”의 기록을 지울까요? 되돌릴 수 없습니다.</p><div class="actions"><button class="danger">지우기</button><button>그만두기</button></div></div>
   <p class="hint">새 창을 띄우지 않고 그 자리에서 연다. 커서는 그만두기에 둔다.</p>
+
+  <h2>알리는 상자</h2>
+  <p class="note">아직 적은 책이 없습니다. 지금 읽는 책부터 넣어 보세요.</p>
+  <p class="hint">보여 줄 책이 없을 때 책장 자리에 놓는다.</p>
+
+  <script src="sample.js"></script>
+  <script>
+    document.getElementById('covers').append(...[BOOKS[4], BOOKS[2], BOOKS[3], LONG[0]].map((book) => makeBook(book, `book.html?id=${book.id}`)));
+  </script>
 </body>
 </html>
