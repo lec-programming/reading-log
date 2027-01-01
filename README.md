@@ -10,18 +10,28 @@
 
 ## 받아서 켜기
 
-[Releases](https://github.com/lec-programming/reading-log/releases/latest)의 Assets에서 내 컴퓨터에 맞는 파일을 받습니다. 설치할 것은 없습니다.
+[Releases](https://github.com/lec-programming/reading-log/releases/latest)의 Assets에서 내 컴퓨터에 맞는 파일을 받습니다.
+
+| 내 컴퓨터 | 받을 파일 |
+| --- | --- |
+| Windows (대부분) | `reading-log-win-x64.exe` |
+| Windows, ARM 칩 | `reading-log-win-arm64.exe` |
+| Mac, Apple 칩 (M1 이후) | `reading-log-mac-arm64.dmg` |
+| Mac, Intel 칩 | `reading-log-mac-x64.dmg` |
+
+어느 쪽인지 모르면 Windows는 설정의 **시스템 → 정보**에서 시스템 종류를, Mac은 Apple 메뉴의 **이 Mac에 관하여**에서 칩을 봅니다.
 
 **Windows**
 
-1. `reading-log-win-x64.exe`를 받아 두 번 누릅니다.
+1. 받은 `.exe`를 두 번 누릅니다. 설치할 것은 없습니다.
 2. “Windows의 PC 보호”가 나오면 **추가 정보**를 누르고 **실행**을 누릅니다.
 
-**Mac (M1 이후)**
+**Mac**
 
-1. `reading-log-mac-arm64.zip`을 받아 풀고, `Reading Log`를 두 번 누릅니다.
-2. 열 수 없다는 창이 나오면 닫습니다.
-3. 시스템 설정의 **개인정보 보호 및 보안**에서 아래로 내려가 **그래도 열기**를 누릅니다.
+1. 받은 `.dmg`를 두 번 누르고, `Reading Log`를 옆의 `Applications`로 끌어다 놓습니다.
+2. 응용 프로그램 폴더에서 `Reading Log`를 두 번 누릅니다.
+3. 열 수 없다는 창이 나오면 닫습니다.
+4. 시스템 설정의 **개인정보 보호 및 보안**에서 아래로 내려가 **그래도 열기**를 누릅니다.
 
 경고는 서명하지 않은 앱이라서 나옵니다. 처음 켤 때 한 번만 허락하면 됩니다.
 
