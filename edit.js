@@ -1,4 +1,15 @@
-// 칸에 적은 것을 살피고, 저장을 부탁한다.
+// 칸을 채우고, 적은 것을 살피고, 저장을 부탁한다.
+const query = new URLSearchParams(location.search);
+const isNew = !query.has('id'); // 번호 없이 열면 새 책을 넣는다
+const id = Number(query.get('id'));
+
+const log = loadLog();
+const book = log.books.find((one) => one.id === id);
+
+function fillForm(book) {
+  for (const name of ['title', 'author', 'finished', 'note']) at(name).value = book[name];
+  setStars(book.stars);
+}
 
 function readForm() {
   return {
@@ -17,7 +28,7 @@ function setStars(count) {
 // 적는 대로 글자 수와 왼쪽의 표지가 바뀐다.
 function drawTyped() {
   at('length').textContent = `${at('note').value.length}/${at('note').maxLength}`;
-  const cover = makeCover({ ...readForm(), id: loadLog().nextId });
+  const cover = makeCover({ ...readForm(), id: isNew ? log.nextId : id });
   cover.setAttribute('aria-hidden', 'true');
   at('preview').replaceChildren(cover);
 }
@@ -43,13 +54,13 @@ at('clear').addEventListener('click', () => setStars(0));
 
 at('form').addEventListener('submit', (event) => {
   event.preventDefault();
-  const book = readForm();
-  const errors = checkBook(book, at('finished'));
+  const typed = readForm();
+  const errors = checkBook(typed, at('finished'));
   showErrors(errors);
   if (Object.keys(errors).length > 0) return;
-  saveLog((log) => addBook(log, book));
+  saveLog((log) => (isNew ? addBook(log, typed) : changeBook(log, id, typed)));
   at('save').disabled = true; // 빠르게 두 번 눌러도 한 권만 들어간다
-  location.href = 'index.html';
+  location.href = at('back').href; // 넣었으면 목록, 고쳤으면 그 책
 });
 
 at('back').addEventListener('click', (event) => {
@@ -64,5 +75,24 @@ at('stay').addEventListener('click', () => {
   at('back').focus();
 });
 
-const before = JSON.stringify(readForm());
-drawTyped();
+// 없는 번호로 열면 빈 칸을 보여 주지 않는다. 고치려다 새 책을 넣게 된다.
+function showMissing() {
+  at('heading').hidden = true;
+  at('form').hidden = true;
+  at('missing').hidden = false;
+  const back = make('a', '목록으로', 'back');
+  back.href = 'index.html';
+  at('preview').append(back);
+}
+
+if (book) {
+  at('heading').textContent = '책 고치기';
+  at('back').href = `book.html?id=${id}`;
+  fillForm(book);
+  if (query.has('today')) at('finished').value = today();
+}
+at('leave').href = at('back').href;
+const before = JSON.stringify(readForm()); // 여기까지가 처음 모습이다
+
+if (isNew || book) drawTyped();
+else showMissing();
