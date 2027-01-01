@@ -12,7 +12,7 @@
 
   <h2>파일</h2>
   <pre>package.json 앱의 이름, 켜는 명령, 묶는 방법
-main.js      창을 열고 index.html을 끼운다. 두 번 켜지지 않게 한다
+main.js      창을 열고 index.html을 끼운다. 두 번 켜지지 않게 하고, 키운 글자 크기를 이어 간다
 
 index.html   목록
 book.html    한 권 보기
@@ -44,12 +44,14 @@ edit.js      칸을 채우고, 살피고, 저장을 부탁한다</pre>
     <tr><td><code>changeBook</code></td><td>기록, 번호, 바꿀 것</td><td>그 책만 바뀐 새 기록. 없는 번호면 오류를 낸다</td></tr>
     <tr><td><code>removeBook</code></td><td>기록, 번호</td><td>그 책이 빠진 새 기록</td></tr>
     <tr><td><code>saveLog</code></td><td>기록을 바꾸는 함수</td><td>저장한 기록. 저장하지 못하면 오류를 낸다</td></tr>
-    <tr><td rowspan="6"><code>books.js</code></td><td><code>today</code></td><td>없음</td><td><code>2027-05-17</code> 모양의 오늘</td></tr>
+    <tr><td rowspan="8"><code>books.js</code></td><td><code>today</code></td><td>없음</td><td><code>2027-05-17</code> 모양의 오늘</td></tr>
     <tr><td><code>checkBook</code></td><td>책, 날짜 칸</td><td>틀린 칸과 까닭. 없으면 비어 있다</td></tr>
     <tr><td><code>sortDone</code></td><td>책의 목록</td><td>다 읽은 책만, 최근 것부터</td></tr>
     <tr><td><code>sortReading</code></td><td>책의 목록</td><td>읽는 중인 책만, 나중에 넣은 것부터</td></tr>
     <tr><td><code>countInYear</code></td><td>책의 목록, 해</td><td>권수</td></tr>
     <tr><td><code>makeCover</code></td><td>책</td><td>제목과 지은이를 적고 색을 입힌 표지</td></tr>
+    <tr><td><code>makeStars</code></td><td>별점</td><td>채운 별과 빈 별 다섯 개</td></tr>
+    <tr><td><code>showDay</code></td><td>날짜</td><td>“5월 12일”. 올해가 아니면 연도가 붙는다</td></tr>
   </table></div>
 
   <h2>먼저 써 본 코드</h2>
