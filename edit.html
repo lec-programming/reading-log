@@ -8,10 +8,42 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <aside></aside>
+  <aside id="preview"></aside>
   <main>
     <h1>책 넣기</h1>
-    <p class="actions"><a class="button" href="index.html">그만두기</a></p>
+    <form id="form" novalidate>
+      <div class="wide">
+        <label>제목 <input id="title" maxlength="100" autocomplete="off" autofocus></label>
+      </div>
+      <div>
+        <label>지은이 <input id="author" maxlength="50" autocomplete="off"></label>
+      </div>
+      <div>
+        <label>다 읽은 날 <span class="hint">읽는 중이면 비워 둡니다</span> <input id="finished" type="date"></label>
+      </div>
+      <fieldset class="wide">
+        <legend>별점</legend>
+        <div class="picks">
+          <label><input type="radio" name="stars" value="1" aria-label="1점"></label>
+          <label><input type="radio" name="stars" value="2" aria-label="2점"></label>
+          <label><input type="radio" name="stars" value="3" aria-label="3점"></label>
+          <label><input type="radio" name="stars" value="4" aria-label="4점"></label>
+          <label><input type="radio" name="stars" value="5" aria-label="5점"></label>
+          <button type="button" id="clear">지움</button>
+        </div>
+      </fieldset>
+      <div class="wide">
+        <label><span class="row">한 줄 느낌 <span class="hint" id="length"></span></span> <input id="note" maxlength="200" autocomplete="off"></label>
+      </div>
+      <p class="actions wide">
+        <button class="main" id="save">저장</button>
+        <a class="button" href="index.html">그만두기</a>
+      </p>
+    </form>
   </main>
+
+  <script src="store.js"></script>
+  <script src="books.js"></script>
+  <script src="edit.js"></script>
 </body>
 </html>
