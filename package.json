@@ -38,16 +38,24 @@
     "win": {
       "target": [
         {
-          "target": "portable",
+          "target": "nsis",
           "arch": [
             "x64",
             "arm64"
           ]
         }
+      ],
+      "electronLanguages": [
+        "ko",
+        "en-US"
       ]
     },
-    "portable": {
-      "buildUniversalInstaller": false
+    "nsis": {
+      "buildUniversalInstaller": false,
+      "installerLanguages": [
+        "ko_KR",
+        "en_US"
+      ]
     }
   },
   "devDependencies": {

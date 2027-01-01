@@ -10,7 +10,7 @@
 
 ## 1분 영상
 
-[![책 표지에 물음표가 그려진 영상의 첫 장면](docs/video.jpg)](https://github.com/lec-programming/reading-log/releases/download/v1.0.2/reading-log-1min.mp4)
+[![책 표지에 물음표가 그려진 영상의 첫 장면](docs/video.jpg)](https://github.com/lec-programming/reading-log/releases/download/v1.0.3/reading-log-1min.mp4)
 
 누르면 영상 파일을 받습니다. 무엇을 몇 초씩 담았는지는 [video.md](docs/text/video.md)에 있습니다.
 
@@ -29,9 +29,12 @@
 
 **Windows**
 
-1. 받은 `.exe`를 두 번 누릅니다. 설치할 것은 없습니다.
+1. 받은 `.exe`를 두 번 누릅니다.
 2. “Windows의 PC 보호”가 나오면 **추가 정보**를 누르고 **실행**을 누릅니다.
-3. 창이 뜨기까지 20초쯤 걸릴 수 있습니다. 다시 누르지 말고 기다립니다.
+3. 설치가 끝나면 저절로 켜집니다. 처음 한 번만 하고, 30초쯤 걸립니다.
+4. 다음부터는 바탕 화면의 `Reading Log`를 두 번 누릅니다.
+
+지울 때는 설정의 **앱 → 설치된 앱**에서 지웁니다. 적어 둔 책은 남습니다.
 
 **Mac**
 
