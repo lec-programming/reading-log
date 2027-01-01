@@ -19,5 +19,6 @@
 
 - [decisions.md](decisions.md): 정하면서 생긴 물음과 답, 그렇게 정한 까닭
 - [prompts.md](prompts.md): 단계마다 AI에게 부탁하는 글
+- [video.md](video.md): 1분 영상에 무엇을 몇 초씩 담나
 
 처음부터 아홉을 다 쓰지 않았다. `plan.md` 하나로 시작해서, 답하지 못한 물음이 생길 때마다 한 장씩 늘렸다.
