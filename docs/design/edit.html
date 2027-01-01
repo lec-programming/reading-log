@@ -90,15 +90,20 @@
     if (query.has('wrong')) fill({ ...example, title: '', finished: '2027-05-18' });
     if (query.has('fail')) fill({ ...example, finished: TODAY, stars: 5, note: '잡은 고기보다 버틴 하루가 남는다' });
     showTyped();
-    at('form').oninput = showTyped;
 
+    const showError = (name, error = '') => {
+      at(`${name}Error`).textContent = error;
+      at(name).setAttribute('aria-invalid', error !== '');
+    };
     const check = () => {
       const errors = checkBook(read(), at('finished'));
-      for (const name of ['title', 'finished']) {
-        at(`${name}Error`).textContent = errors[name] ?? '';
-        at(name).setAttribute('aria-invalid', name in errors);
-      }
+      for (const name of ['title', 'finished']) showError(name, errors[name]);
       return Object.keys(errors);
+    };
+    // 까닭이 나온 칸은 적는 동안 다시 살핀다. 맞게 고치면 까닭이 사라진다.
+    at('form').oninput = ({ target }) => {
+      showTyped();
+      if (target.getAttribute('aria-invalid') === 'true') showError(target.id, checkBook(read(), at('finished'))[target.id]);
     };
     const showFail = () => { at('saveError').textContent = '저장하지 못했습니다. 적은 것은 그대로 있으니 다른 곳에 옮겨 적어 두세요.'; };
     at('form').onsubmit = (event) => {
