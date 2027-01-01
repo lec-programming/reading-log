@@ -15,6 +15,10 @@ function openWindow() {
     titleBarOverlay: { color: '#f5f6f4', symbolColor: '#1b2420', height: 44 },
   });
   win.once('ready-to-show', () => win.show());
+  // 글자를 키운 채로 화면을 옮겨도 크기가 그대로다. 그냥 두면 파일마다 따로 기억한다.
+  let zoom = 1;
+  win.webContents.on('did-start-navigation', () => { zoom = win.webContents.getZoomFactor(); });
+  win.webContents.on('did-navigate', () => win.webContents.setZoomFactor(zoom));
   win.loadFile('index.html');
 }
 

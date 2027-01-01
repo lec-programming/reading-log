@@ -135,8 +135,8 @@ form .actions { margin-top: 0.4rem; }
 
 /* 창을 좁히면 왼쪽 칸이 위로 올라간다 */
 @media (max-width: 640px) {
-  body { display: block; height: auto; min-height: 100vh; }
-  aside { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.4rem 1rem; padding: calc(var(--bar) + 4px) 20px 18px; }
+  body { display: block; height: auto; min-height: 100vh; padding-top: var(--bar); } /* 닫기 단추의 자리는 늘 바탕색이다 */
+  aside { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.4rem 1rem; padding: 18px 20px; }
   .links, .years { margin: 0; }
   aside h1, .links, .back, .years { grid-column: 1 / -1; }
   .count b { font-size: 3.2rem; }
