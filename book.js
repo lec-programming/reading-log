@@ -1,4 +1,4 @@
-// 책 한 권에 적은 것을 모두 보여 준다.
+// 책 한 권에 적은 것을 모두 보여 주고, 지운다.
 const id = Number(new URLSearchParams(location.search).get('id'));
 
 // 비워 둔 칸은 숨기지 않고 “적지 않음”이라고 흐리게 적는다.
@@ -18,8 +18,24 @@ function drawBook(book) {
   at('finish').hidden = book.finished !== '';
   at('finish').href = `edit.html?id=${book.id}&today`;
   at('edit').href = `edit.html?id=${book.id}`;
+  at('question').textContent = `“${book.title}”의 기록을 지울까요? 되돌릴 수 없습니다.`;
   at('page').hidden = false;
 }
+
+at('remove').addEventListener('click', () => {
+  at('ask').hidden = false;
+  at('no').focus(); // 엔터를 잘못 눌러도 지워지지 않는다
+});
+
+at('no').addEventListener('click', () => {
+  at('ask').hidden = true;
+  at('remove').focus();
+});
+
+at('yes').addEventListener('click', () => {
+  saveLog((log) => removeBook(log, id));
+  location.href = 'index.html';
+});
 
 const book = loadLog().books.find((one) => one.id === id);
 if (book) drawBook(book);
