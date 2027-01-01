@@ -13,13 +13,15 @@
     <h1>책 넣기</h1>
     <form id="form" novalidate>
       <div class="wide">
-        <label>제목 <input id="title" maxlength="100" autocomplete="off" autofocus></label>
+        <label>제목 <input id="title" maxlength="100" autocomplete="off" autofocus aria-describedby="titleError"></label>
+        <p class="error" id="titleError" role="alert"></p>
       </div>
       <div>
         <label>지은이 <input id="author" maxlength="50" autocomplete="off"></label>
       </div>
       <div>
-        <label>다 읽은 날 <span class="hint">읽는 중이면 비워 둡니다</span> <input id="finished" type="date"></label>
+        <label>다 읽은 날 <span class="hint">읽는 중이면 비워 둡니다</span> <input id="finished" type="date" aria-describedby="finishedError"></label>
+        <p class="error" id="finishedError" role="alert"></p>
       </div>
       <fieldset class="wide">
         <legend>별점</legend>
@@ -37,9 +39,16 @@
       </div>
       <p class="actions wide">
         <button class="main" id="save">저장</button>
-        <a class="button" href="index.html">그만두기</a>
+        <a class="button" id="back" href="index.html">그만두기</a>
       </p>
     </form>
+    <div class="ask" id="ask" role="alertdialog" aria-labelledby="question" hidden>
+      <p id="question">적은 것을 두고 나갈까요? 저장하지 않은 것은 사라집니다.</p>
+      <div class="actions">
+        <a class="button danger" id="leave" href="index.html">나가기</a>
+        <button type="button" id="stay">계속 쓰기</button>
+      </div>
+    </div>
   </main>
 
   <script src="store.js"></script>

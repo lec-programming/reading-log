@@ -1,4 +1,4 @@
-// 칸에 적은 것을 모아 저장을 부탁한다.
+// 칸에 적은 것을 살피고, 저장을 부탁한다.
 
 function readForm() {
   return {
@@ -22,15 +22,47 @@ function drawTyped() {
   at('preview').replaceChildren(cover);
 }
 
+// 틀린 칸 아래에 까닭을 적고, 첫 번째 틀린 칸으로 커서를 옮긴다.
+function showErrors(errors) {
+  for (const name of ['title', 'finished']) {
+    at(`${name}Error`).textContent = errors[name] ?? '';
+    at(name).setAttribute('aria-invalid', name in errors);
+  }
+  const [firstWrong] = Object.keys(errors);
+  if (firstWrong) at(firstWrong).focus();
+}
+
+// 처음 모습과 달라졌는지 본다. 덜 적은 날짜도 적은 것이다.
+function isChanged() {
+  return JSON.stringify(readForm()) !== before || at('finished').validity.badInput;
+}
+
 at('form').addEventListener('input', drawTyped);
 
 at('clear').addEventListener('click', () => setStars(0));
 
 at('form').addEventListener('submit', (event) => {
   event.preventDefault();
-  saveLog((log) => addBook(log, readForm()));
+  const book = readForm();
+  const errors = checkBook(book, at('finished'));
+  showErrors(errors);
+  if (Object.keys(errors).length > 0) return;
+  saveLog((log) => addBook(log, book));
   at('save').disabled = true; // 빠르게 두 번 눌러도 한 권만 들어간다
   location.href = 'index.html';
 });
 
+at('back').addEventListener('click', (event) => {
+  if (!isChanged()) return;
+  event.preventDefault();
+  at('ask').hidden = false;
+  at('stay').focus(); // 엔터를 잘못 눌러도 사라지지 않는다
+});
+
+at('stay').addEventListener('click', () => {
+  at('ask').hidden = true;
+  at('back').focus();
+});
+
+const before = JSON.stringify(readForm());
 drawTyped();
