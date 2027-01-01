@@ -1,4 +1,4 @@
-// 책을 늘어놓고 그린다. 저장은 모른다.
+// 책을 늘어놓고, 세고, 그린다. 저장은 모른다.
 const COVERS = ['#39434d', '#23527c', '#2b6558', '#8a5a0a', '#5b3f78', '#a93c29', '#8c2f4f'];
 
 const at = (id) => document.getElementById(id);
@@ -25,6 +25,11 @@ function sortDone(books) {
 
 function sortReading(books) {
   return books.filter((book) => book.finished === '').sort((a, b) => b.id - a.id);
+}
+
+// 다 읽은 날의 앞 네 글자가 그해인 책만 센다. 읽는 중인 책은 비어 있어서 세지 않는다.
+function countInYear(books, year) {
+  return books.filter((book) => book.finished.startsWith(year)).length;
 }
 
 // 태그 하나를 만든다. 글은 textContent로 넣어서 제목에 <b>가 있어도 글자 그대로 보인다.
