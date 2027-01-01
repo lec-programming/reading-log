@@ -23,6 +23,10 @@
   <p>콘솔에서 다음을 실행한다.</p>
   <pre>location.href = 'book.html?id=999';</pre>
 
+  <h2>책의 번호를 보는 법</h2>
+  <p>번호는 화면에 나오지 않는다. 콘솔에서 다음을 실행하면 마지막에 넣은 책의 번호가 나온다.</p>
+  <pre>JSON.parse(localStorage.getItem('reading-log')).books.at(-1).id;</pre>
+
   <h2>기록을 비우는 법</h2>
   <p>콘솔에서 다음을 실행하고 새로 고친다. 진짜로 쓰는 기록이 있으면 하지 않는다.</p>
   <pre>localStorage.removeItem('reading-log');</pre>
