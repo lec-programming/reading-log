@@ -33,10 +33,25 @@ at('no').addEventListener('click', () => {
 });
 
 at('yes').addEventListener('click', () => {
-  saveLog((log) => removeBook(log, id));
+  try {
+    saveLog((log) => removeBook(log, id));
+  } catch {
+    at('ask').hidden = true;
+    at('removeError').textContent = '지우지 못했습니다. 책은 그대로 있습니다.';
+    at('remove').focus();
+    return;
+  }
   location.href = 'index.html';
 });
 
-const book = loadLog().books.find((one) => one.id === id);
+let log = null;
+try {
+  log = loadLog();
+} catch {
+  // 읽지 못했으면 null로 남는다. 아래에서 까닭을 보여 준다.
+}
+
+const book = log?.books.find((one) => one.id === id);
+if (!log) at('missing').textContent = BROKEN;
 if (book) drawBook(book);
 else at('missing').hidden = false;

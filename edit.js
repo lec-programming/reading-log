@@ -3,8 +3,13 @@ const query = new URLSearchParams(location.search);
 const isNew = !query.has('id'); // 번호 없이 열면 새 책을 넣는다
 const id = Number(query.get('id'));
 
-const log = loadLog();
-const book = log.books.find((one) => one.id === id);
+let log = null;
+try {
+  log = loadLog();
+} catch {
+  // 읽지 못했으면 null로 남는다. 아래에서 까닭을 보여 준다.
+}
+const book = log?.books.find((one) => one.id === id);
 
 function fillForm(book) {
   for (const name of ['title', 'author', 'finished', 'note']) at(name).value = book[name];
@@ -58,7 +63,12 @@ at('form').addEventListener('submit', (event) => {
   const errors = checkBook(typed, at('finished'));
   showErrors(errors);
   if (Object.keys(errors).length > 0) return;
-  saveLog((log) => (isNew ? addBook(log, typed) : changeBook(log, id, typed)));
+  try {
+    saveLog((log) => (isNew ? addBook(log, typed) : changeBook(log, id, typed)));
+  } catch {
+    at('saveError').textContent = '저장하지 못했습니다. 적은 것은 그대로 있으니 다른 곳에 옮겨 적어 두세요.';
+    return;
+  }
   at('save').disabled = true; // 빠르게 두 번 눌러도 한 권만 들어간다
   location.href = at('back').href; // 넣었으면 목록, 고쳤으면 그 책
 });
@@ -75,8 +85,9 @@ at('stay').addEventListener('click', () => {
   at('back').focus();
 });
 
-// 없는 번호로 열면 빈 칸을 보여 주지 않는다. 고치려다 새 책을 넣게 된다.
+// 없는 번호로 열거나 기록을 읽지 못하면 빈 칸을 보여 주지 않는다. 고치려다 새 책을 넣게 된다.
 function showMissing() {
+  if (!log) at('missing').textContent = BROKEN;
   at('heading').hidden = true;
   at('form').hidden = true;
   at('missing').hidden = false;
@@ -94,5 +105,5 @@ if (book) {
 at('leave').href = at('back').href;
 const before = JSON.stringify(readForm()); // 여기까지가 처음 모습이다
 
-if (isNew || book) drawTyped();
+if (book || (isNew && log)) drawTyped();
 else showMissing();
