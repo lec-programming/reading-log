@@ -38,14 +38,23 @@ function drawTyped() {
   at('preview').replaceChildren(cover);
 }
 
-// 틀린 칸 아래에 까닭을 적고, 첫 번째 틀린 칸으로 커서를 옮긴다.
+// 칸 아래에 까닭을 적는다. 까닭이 없으면 지운다.
+function showError(name, error = '') {
+  at(`${name}Error`).textContent = error;
+  at(name).setAttribute('aria-invalid', error !== '');
+}
+
+// 틀린 칸마다 까닭을 적고, 첫 번째 틀린 칸으로 커서를 옮긴다.
 function showErrors(errors) {
-  for (const name of ['title', 'finished']) {
-    at(`${name}Error`).textContent = errors[name] ?? '';
-    at(name).setAttribute('aria-invalid', name in errors);
-  }
+  for (const name of ['title', 'finished']) showError(name, errors[name]);
   const [firstWrong] = Object.keys(errors);
   if (firstWrong) at(firstWrong).focus();
+}
+
+// 까닭이 나온 칸은 적는 동안 다시 살핀다. 맞게 고치면 저장하지 않아도 까닭이 사라진다.
+function recheck({ target }) {
+  if (target.getAttribute('aria-invalid') !== 'true') return;
+  showError(target.id, checkBook(readForm(), at('finished'))[target.id]);
 }
 
 // 처음 모습과 달라졌는지 본다. 덜 적은 날짜도 적은 것이다.
@@ -54,6 +63,7 @@ function isChanged() {
 }
 
 at('form').addEventListener('input', drawTyped);
+at('form').addEventListener('input', recheck);
 
 at('clear').addEventListener('click', () => setStars(0));
 
