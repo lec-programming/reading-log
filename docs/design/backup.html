@@ -7,24 +7,34 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header><a href="list.html?extra">목록으로</a></header>
-  <h1>내보내기와 가져오기</h1>
-  <p>지금 <b>5권</b>이 있습니다</p>
-  <h2>내보내기</h2>
-  <p>오늘 날짜가 붙은 파일을 받습니다. 브라우저의 기록을 지워도 이 파일로 되돌릴 수 있습니다.</p>
-  <button class="main" id="export">내보내기</button>
-  <p class="quiet" id="exported" role="status" hidden>reading-log-2027-05-17.json</p>
-  <h2>가져오기</h2>
-  <p>지금 있는 기록이 파일에 있는 기록으로 통째로 바뀝니다</p>
-  <button id="import">가져오기</button>
-  <p class="error" id="error" role="alert"></p>
-  <div class="ask" id="ask" role="alertdialog" aria-labelledby="question" hidden>
-    <p id="question">지금 있는 5권이 파일에 있는 8권으로 바뀝니다. 바꿀까요?</p>
-    <div class="actions">
-      <a class="button danger" href="list.html?imported">바꾸기</a>
-      <button id="no">그만두기</button>
+  <aside>
+    <a class="back" href="list.html?extra">목록으로</a>
+    <p class="count"><span>지금</span> <b>5</b>권이 <span>있습니다</span></p>
+  </aside>
+  <main>
+    <h1>내보내기와 가져오기</h1>
+    <div class="cards" style="margin-top: 1.5rem">
+      <section>
+        <h2>내보내기</h2>
+        <p>오늘 날짜가 붙은 파일을 받습니다. 컴퓨터를 바꾸거나 앱의 자료를 지워도 이 파일로 되돌릴 수 있습니다.</p>
+        <button class="main" id="export">내보내기</button>
+        <p class="quiet" id="exported" role="status" hidden>reading-log-2027-05-17.json</p>
+      </section>
+      <section>
+        <h2>가져오기</h2>
+        <p>지금 있는 기록이 파일에 있는 기록으로 통째로 바뀝니다</p>
+        <button id="import">가져오기</button>
+      </section>
     </div>
-  </div>
+    <p class="error" id="error" role="alert"></p>
+    <div class="ask" id="ask" role="alertdialog" aria-labelledby="question" hidden>
+      <p id="question">지금 있는 5권이 파일에 있는 8권으로 바뀝니다. 바꿀까요?</p>
+      <div class="actions">
+        <a class="button danger" href="list.html?imported">바꾸기</a>
+        <button id="no">그만두기</button>
+      </div>
+    </div>
+  </main>
 
   <script src="sample.js"></script>
   <script>
