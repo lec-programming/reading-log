@@ -32,3 +32,8 @@ function changeBook(log, id, changes) {
   const books = log.books.map((book) => (book.id === id ? { ...book, ...changes } : book));
   return { ...log, books };
 }
+
+// nextId는 그대로 둔다. 지운 번호를 다시 쓰지 않는다.
+function removeBook(log, id) {
+  return { ...log, books: log.books.filter((book) => book.id !== id) };
+}
